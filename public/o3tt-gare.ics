@@ -8,28 +8,6 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:event%3A4221-1@o3tt-calendario
-DTSTAMP:20261221T132651Z
-LAST-MODIFIED:20261221T132651Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270118
-SUMMARY:CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI
-  WINTER TRIATHLON
-LOCATION:Cogne - Aosta - STADIO DEL FONDO DI COGNE · Valle d’Aosta
-DESCRIPTION:Programma gare O3TT – informazioni e orari da verificare sull
- a fonte ufficiale.\n16/01/2027 | CAMPIONATO ITALIANO GIOVANI WINTER TRIATH
- LON JUNIOR | JU | Iscrizioni: 12/01/2027 ore 23:30 | Confermata\n16/01/202
- 7 | GRANPARADISO SUZUKI WINTER TRIATHLON GIOVANISSIMI | Da verificare | Is
- crizioni: 12/01/2027 ore 23:30 | Confermata\n17/01/2027 | CAMPIONATO ITALI
- ANO WINTER TRIATHLON YOUTH A | YA | Iscrizioni: Da definire | Confermata\n
- 17/01/2027 | CAMPIONATI ITALIANI GIOVANI WINTER TRIATHLON YOUTH B | YB | I
- scrizioni: Da definire | Confermata\nFonte: https://www.myfitri.it/calenda
- rio
-STATUS:CONFIRMED
-URL:https://www.myfitri.it/calendario
-END:VEVENT
-BEGIN:VEVENT
 UID:event%3A4199-1@o3tt-calendario
 DTSTAMP:20261221T132651Z
 LAST-MODIFIED:20261221T132651Z
@@ -42,6 +20,44 @@ DESCRIPTION:Programma gare O3TT – informazioni e orari da verificare sull
  a fonte ufficiale.\n14/02/2027 | WINTER TRIATHLON GIOVANILE | Da verificar
  e | Iscrizioni: 10/02/2027 ore 23:30 | Confermata\nFonte: https://www.myfi
  tri.it/calendario
+STATUS:CONFIRMED
+URL:https://www.myfitri.it/calendario
+END:VEVENT
+BEGIN:VEVENT
+UID:event%3A4237-1@o3tt-calendario
+DTSTAMP:20261221T164955Z
+LAST-MODIFIED:20261221T164955Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:2° Winter Triathlon Monte Bondone- CAMPIONATI ITALIANI WINTER TRIA
+ THLON ASSOLUTO INDIVIDUALE E DI CATEGORIA
+LOCATION:Trento - Monte Bondone Località alle Viote · Trentino-Alto Adige
+DESCRIPTION:Programma gare O3TT – informazioni e orari da verificare sull
+ a fonte ufficiale.\n21/02/2027 | 2° Winter Triathlon Monte Bondone Youth 
+ A | YA | Iscrizioni: 15/02/2027 ore 23:59 | Confermata\n21/02/2027 | 2° W
+ inter Triathlon Monte Bondone KIDS | Da verificare | Iscrizioni: 15/02/202
+ 7 ore 00:00 | Confermata\nFonte: https://www.myfitri.it/calendario
+STATUS:CONFIRMED
+URL:https://www.myfitri.it/calendario
+END:VEVENT
+BEGIN:VEVENT
+UID:event%3A4223-1@o3tt-calendario
+DTSTAMP:20261221T164955Z
+LAST-MODIFIED:20261221T164955Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:CAMPIONATO ITALIANO WINTER DUATHLON
+LOCATION:Alagna Valsesia - Vercelli - PISTA DI FONDO - Alagna Valsesia / Ri
+ va Valdobbia · Piemonte
+DESCRIPTION:Programma gare O3TT – informazioni e orari da verificare sull
+ a fonte ufficiale.\n27/02/2027 | CAMPIONATO ITALIANO GIOVANI WINTER DUATHL
+ ON YOUTH B | YB | Iscrizioni: Da definire | Confermata\n27/02/2027 | CAMPI
+ ONATI ITALIANI GIOVANI WINTER DUATHLON JUNIOR | JU | Iscrizioni: Da defini
+ re | Confermata\n27/02/2027 | CAMPIONATI ITALIANI GIOVANI WINTER DUATHLON 
+ YOUTH A | YA | Iscrizioni: Da definire | Confermata\nFonte: https://www.my
+ fitri.it/calendario
 STATUS:CONFIRMED
 URL:https://www.myfitri.it/calendario
 END:VEVENT

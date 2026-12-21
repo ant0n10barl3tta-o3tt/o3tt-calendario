@@ -1,19 +1,20 @@
 {
   "version": 1,
-  "sourceUpdatedAt": "2026-12-21T16:42:14.538Z",
+  "sourceUpdatedAt": "2026-12-21T16:49:54.541Z",
   "seasons": {
     "2027": {
       "ids": [
         "12113",
-        "12152",
-        "12153",
-        "12203",
-        "12206"
+        "12175",
+        "12193",
+        "12207",
+        "12208",
+        "12211"
       ],
-      "updatedAt": "2026-12-21T13:26:51.551Z"
+      "updatedAt": "2026-12-21T16:49:55.829Z"
     }
   },
-  "manifestations": 2,
-  "entries": 2,
+  "manifestations": 3,
+  "entries": 3,
   "unresolvedCount": 0
 }
