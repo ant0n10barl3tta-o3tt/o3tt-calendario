@@ -1,5 +1,5 @@
-const C='o3tt-v46';
-self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(['./','index.html','app.js','manifest.json','icon.png','calendar.json'].map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting()})()));
+const C='o3tt-v46-logo';
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(['./','index.html','app.js','manifest.json','icon.png','icon-192.png','apple-touch-icon.png','calendar.json'].map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('o3tt-')&&k!==C)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith((async()=>{const c=await caches.open(C);try{const r=await fetch(e.request,{cache:'no-store'});if(r.ok)await c.put(e.request,r.clone());return r}catch{return await c.match(e.request)||Response.error()}})())});
 self.addEventListener('push',e=>{e.waitUntil((async()=>{let p={};try{p=e.data?.json()||{}}catch{}await self.registration.showNotification(String(p.title||'O3TT Gare').slice(0,100),{body:String(p.body||'Apri il calendario per consultare le novità.').slice(0,850),icon:new URL('icon.png',self.registration.scope).href,tag:String(p.tag||'o3tt'),data:{url:self.registration.scope}})})())});
