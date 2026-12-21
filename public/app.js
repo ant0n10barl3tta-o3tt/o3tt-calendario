@@ -180,6 +180,68 @@ async function exportProgram(){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
  shareStatus.textContent='File ICS scaricato. Aprilo/importalo nel calendario del dispositivo.';
 }
+// Public shared subscription: only authorised coaches publish via GitHub Actions.
+// No GitHub token, secret or private data is stored or transmitted by this page.
+const TEAM_URL='https://ant0n10barl3tta-o3tt.github.io/o3tt-calendario/o3tt-gare.ics';
+const TEAM_WORKFLOW='https://github.com/ant0n10barl3tta-o3tt/o3tt-calendario/actions/workflows/calendar.yml';
+let teamInfo=null,teamStatus,teamFeedback,teamCodeArea,teamFeedbackKind;
+function teamIDs(){return unique(data.events.filter(e=>e.date?.startsWith(String(year))&&selected(e)).map(e=>e.id)).sort()}
+function teamCode(){return JSON.stringify({year,ids:teamIDs()})}
+function drawTeamStatus(){
+ if(!teamStatus)return;
+ if(teamFeedbackKind==='code')teamCodeArea.value=teamCode();
+ const published=teamInfo?.seasons?.[String(year)],ids=teamIDs();
+ if(!teamInfo){teamStatus.textContent='Stato del calendario condiviso non disponibile. Riprova dopo la pubblicazione su GitHub.';return}
+ if(!published){teamStatus.textContent='Stagione '+year+' non ancora pubblicata.';return}
+ const same=JSON.stringify([...published.ids].sort())===JSON.stringify(ids);
+ const date=published.updatedAt?new Date(published.updatedAt).toLocaleString('it-IT',{timeZone:'Europe/Rome'}):'data non disponibile';
+ teamStatus.textContent=(same?'✓ Il programma locale coincide con quello pubblicato.':'Le selezioni locali sono diverse dal programma pubblicato.')+' Ultima pubblicazione '+year+': '+date+' · '+published.ids.length+' competizioni.';
+}
+async function refreshTeam(){
+ try{
+   const r=await fetch('team-calendar.json',{cache:'no-store'});if(!r.ok)throw Error();
+   const x=await r.json();if(x.version!==1||!x.seasons||typeof x.seasons!=='object'||!Object.values(x.seasons).every(s=>Array.isArray(s.ids)))throw Error();
+   teamInfo=x;
+ }catch{teamInfo=null}
+ drawTeamStatus();
+}
+function teamFallback(text,message,kind){
+ teamFeedbackKind=kind;teamCodeArea.value=text;teamCodeArea.hidden=false;teamCodeArea.focus();teamCodeArea.select();teamFeedback.textContent=message;
+}
+async function copyTeamCode(){
+ const code=teamCode(),empty=!teamIDs().length;
+ const message=empty?'Codice vuoto copiato: pubblicandolo rimuoverai tutte le gare di questa stagione dal calendario condiviso.':'Codice copiato. Apri GitHub, premi Run workflow e incollalo nel campo team_plan.';
+ try{await navigator.clipboard.writeText(code);teamFeedback.textContent=message;teamCodeArea.hidden=true;teamFeedbackKind=null}
+ catch{teamFallback(code,(empty?'Per svuotare la stagione pubblica questo codice. ':'')+'Copia il codice e incollalo nel campo team_plan di GitHub.', 'code')}
+}
+const teamMessage=()=> 'O3TT – Calendario gare della squadra. Sottoscrivi il calendario una volta per ricevere gli aggiornamenti.\n'+TEAM_URL+'\nSu iPhone: Calendario > Calendari > Aggiungi calendario > Aggiungi calendario con iscrizione. In Google Calendar da computer: Altri calendari > Da URL.';
+async function copyTeamLink(){
+ try{await navigator.clipboard.writeText(TEAM_URL);teamFeedback.textContent='Link copiato. Condividilo con i genitori.';teamCodeArea.hidden=true;teamFeedbackKind=null}
+ catch{teamFallback(TEAM_URL,'Copia questo link e condividilo con i genitori.','link')}
+}
+async function shareTeamLink(){
+ const text=teamMessage();
+ if(navigator.share){try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}}
+ teamFallback(text,'Copia questo messaggio e invialo ai genitori.','link');
+}
+function initTeamCalendar(parent){
+ const section=el('section',null,parent);section.className='o3-team';
+ el('h3','Calendario condiviso della squadra',section);
+ teamStatus=el('p','Verifica del programma pubblicato…',section);teamStatus.setAttribute('role','status');
+ el('small','Il link mostra soltanto le gare pubblicate, è accessibile a chiunque lo conosca e si aggiorna durante le sincronizzazioni FITri. Le selezioni personali non vengono pubblicate automaticamente.',section);
+ let row=el('div',null,section);row.className='row';
+ const code=el('button','Copia programma da pubblicare',row);code.onclick=copyTeamCode;
+ const git=el('a','Apri GitHub per pubblicare',row);git.href=TEAM_WORKFLOW;git.target='_blank';git.rel='noopener';
+ el('small','Su GitHub: Run workflow → incolla il codice in team_plan → Run workflow. Per rimuovere tutte le gare di una stagione, pubblica la selezione vuota.',section);
+ row=el('div',null,section);row.className='row';
+ for(const [text,fn] of [['Copia link calendario',copyTeamLink],['Condividi link ai genitori',shareTeamLink]]){
+  const b=el('button',text,row);b.onclick=fn;
+ }
+ const wa=el('button','WhatsApp · link',row);wa.onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(teamMessage()),'_blank','noopener,noreferrer');
+ const apple=el('a','Sottoscrivi su iPhone',row);apple.href=TEAM_URL.replace(/^https:/,'webcal:');
+ teamFeedback=el('p',null,section);teamFeedback.setAttribute('role','status');
+ teamCodeArea=el('textarea',null,section);teamCodeArea.readOnly=true;teamCodeArea.rows=5;teamCodeArea.hidden=true;teamCodeArea.setAttribute('aria-label','Codice o link da copiare');
+}
 function initPlanning(){
  const main=document.querySelector('main');
  $('fav').textContent='Le mie gare';
@@ -196,11 +258,12 @@ function initPlanning(){
  }
  shareStatus=el('p',null,planTools);shareStatus.setAttribute('role','status');
  shareArea=el('textarea',null,planTools);shareArea.readOnly=true;shareArea.hidden=true;shareArea.rows=10;shareArea.setAttribute('aria-label','Testo del programma gare');
+ initTeamCalendar(planTools);
 }
 function renderPlanTools(){
  const rows=planRows(),n=rows.length;
  $('fav').textContent='Le mie gare'+(n?' ('+n+')':'');
- planTools.hidden=mode!=='fav';shareArea.hidden=true;shareStatus.textContent='';
+ planTools.hidden=mode!=='fav';shareArea.hidden=true;shareStatus.textContent='';drawTeamStatus();
  if(mode==='fav'){
    const omitted=rows.flatMap(r=>r.races).filter(excluded).length;
    planInfo.textContent=n+' '+(n===1?'manifestazione salvata':'manifestazioni salvate')+' per '+year+'. Il programma comprende tutta la stagione, indipendentemente da filtri e ricerca. '+(omitted?'Le '+omitted+' competizioni annullate o non più presenti saranno escluse dal file ICS. ':'')+'L’esportazione è una copia, non si aggiorna automaticamente nel Calendario esterno.';
@@ -249,7 +312,7 @@ function render(){
  $('status').textContent='Ultima acquisizione valida: '+(data.updatedAt?new Date(data.updatedAt).toLocaleString('it-IT',{timeZone:'Europe/Rome'}):'mai')+(data.partial?' · dati parziali':'')+(age>36?' · ATTENZIONE: dati non aggiornati da oltre 36 ore':'');
 }
 function ics(e){let esc=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),d=e.deadline.slice(0,10).replaceAll('-',''),s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//O3TT//Gare//IT','BEGIN:VEVENT','UID:'+esc(e.id)+'-deadline@o3tt','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),'DTSTART;VALUE=DATE:'+d,'SUMMARY:'+esc('Scadenza iscrizioni: '+e.title),'DESCRIPTION:'+esc('Verificare orario sulla fonte FITri '+(e.url||''))];for(let n of [15,7,3,1])s.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Scadenza iscrizioni','TRIGGER:-P'+n+'D','END:VALARM');s.push('END:VEVENT','END:VCALENDAR');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s.join('\r\n')+'\r\n'],{type:'text/calendar'}));a.download='scadenza.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function validate(d){if(!Array.isArray(d.events)||!d.events.every(e=>typeof e.id==='string'&&typeof e.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)))throw Error('Formato non valido');return d}async function refresh(){try{let r=await fetch('calendar.json',{cache:'no-store'});if(!r.ok)throw Error();let d=validate(await r.json());if(d.updatedAt&&(!data.updatedAt||Date.parse(d.updatedAt)>=Date.parse(data.updatedAt))){data=d;store('dataset',data)}render()}catch{render();$('status').append(' · aggiornamento non riuscito; dati locali conservati')}}function profileList(){let p=$('profiles');p.replaceChildren();el('option','Profili salvati',p).value='';for(let k of Object.keys(profiles))el('option',k,p).value=k}for(let y=season-2;y<=season+2;y++)el('option',y,$('year')).value=y;$('year').value=year;$('year').onchange=()=>{year=Number($('year').value);store('yearV4',year);render()};$('clear').onclick=()=>{filters={};searchText='';if(searchInput)searchInput.value='';store('filters',filters);drawFilters();render()};$('save').onclick=()=>{let n=$('profileName').value.trim();if(n){profiles[n]=JSON.parse(JSON.stringify(filters));store('profiles',profiles);profileList()}};$('profiles').onchange=()=>{if($('profiles').value){filters=JSON.parse(JSON.stringify(profiles[$('profiles').value]));store('filters',filters);drawFilters();render()}};$('delete').onclick=()=>{delete profiles[$('profiles').value];store('profiles',profiles);profileList()};for(let k of ['all','due','fav'])$(k).onclick=()=>{mode=k;for(let j of ['all','due','fav'])$(j).classList.toggle('active',j===k);render()};$('refresh').onclick=refresh;$('import').onchange=async e=>{try{data=validate(JSON.parse(await e.target.files[0].text()));store('dataset',data);render()}catch{alert('File non valido')}};document.querySelector('main > details').open=false;el('small','Versione 4.4',document.querySelector('main'));let fl=el('label',null,$('year').parentNode.parentNode),fc=el('input',null,fl);fc.type='checkbox';fc.checked=future;fl.append(document.createTextNode('Solo gare future'));fc.onchange=()=>{future=fc.checked;store('futureV4',future);render()};let ul=el('label',null,$('filters').parentNode),uc=el('input',null,ul);uc.type='checkbox';uc.checked=includeUnknown;ul.append(document.createTextNode('Includi categorie da verificare'));uc.onchange=()=>{includeUnknown=uc.checked;store('includeUnknownV41',includeUnknown);render()};let gl=el('label',null,$('filters').parentNode),gc=el('input',null,gl);gc.type='checkbox';gc.checked=includeGuide;gl.append(document.createTextNode('Includi categorie indicate solo nella guida tecnica'));gc.onchange=()=>{includeGuide=gc.checked;store('includeGuideV42',includeGuide);render()};const css=el('style',null,document.head);css.textContent='article .competition{border-top:1px solid #444;margin-top:12px;padding-top:12px} .competition button{display:block;margin-top:8px} article h3{overflow-wrap:anywhere} article .row{align-items:center} .o3-search{margin:12px 0}.o3-search label{flex:1;min-width:180px}.o3-search input{flex:1;min-width:0;width:100%}.o3-plan{background:#222;border:1px solid #444;border-radius:8px;padding:12px;margin:12px 0}.o3-plan h2{margin:0 0 8px}.o3-plan p{margin:8px 0}.o3-plan textarea{width:100%;margin-top:8px;background:#141414;color:#eee;border:1px solid #555;padding:8px;font:inherit}.selected-plan{border-color:#fbd400;color:#fbd400}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}@media(max-width:500px){main{padding:12px}h1{font-size:21px}article{padding:12px}fieldset{min-width:0}button{min-height:44px}}';initPlanning();drawFilters();profileList();render();refresh();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});initPushPanel();
+function validate(d){if(!Array.isArray(d.events)||!d.events.every(e=>typeof e.id==='string'&&typeof e.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)))throw Error('Formato non valido');return d}async function refresh(){try{let r=await fetch('calendar.json',{cache:'no-store'});if(!r.ok)throw Error();let d=validate(await r.json());if(d.updatedAt&&(!data.updatedAt||Date.parse(d.updatedAt)>=Date.parse(data.updatedAt))){data=d;store('dataset',data)}render()}catch{render();$('status').append(' · aggiornamento non riuscito; dati locali conservati')}}function profileList(){let p=$('profiles');p.replaceChildren();el('option','Profili salvati',p).value='';for(let k of Object.keys(profiles))el('option',k,p).value=k}for(let y=season-2;y<=season+2;y++)el('option',y,$('year')).value=y;$('year').value=year;$('year').onchange=()=>{year=Number($('year').value);store('yearV4',year);render()};$('clear').onclick=()=>{filters={};searchText='';if(searchInput)searchInput.value='';store('filters',filters);drawFilters();render()};$('save').onclick=()=>{let n=$('profileName').value.trim();if(n){profiles[n]=JSON.parse(JSON.stringify(filters));store('profiles',profiles);profileList()}};$('profiles').onchange=()=>{if($('profiles').value){filters=JSON.parse(JSON.stringify(profiles[$('profiles').value]));store('filters',filters);drawFilters();render()}};$('delete').onclick=()=>{delete profiles[$('profiles').value];store('profiles',profiles);profileList()};for(let k of ['all','due','fav'])$(k).onclick=()=>{mode=k;for(let j of ['all','due','fav'])$(j).classList.toggle('active',j===k);render()};$('refresh').onclick=()=>{refresh();refreshTeam()};$('import').onchange=async e=>{try{data=validate(JSON.parse(await e.target.files[0].text()));store('dataset',data);render()}catch{alert('File non valido')}};document.querySelector('main > details').open=false;el('small','Versione 4.5',document.querySelector('main'));let fl=el('label',null,$('year').parentNode.parentNode),fc=el('input',null,fl);fc.type='checkbox';fc.checked=future;fl.append(document.createTextNode('Solo gare future'));fc.onchange=()=>{future=fc.checked;store('futureV4',future);render()};let ul=el('label',null,$('filters').parentNode),uc=el('input',null,ul);uc.type='checkbox';uc.checked=includeUnknown;ul.append(document.createTextNode('Includi categorie da verificare'));uc.onchange=()=>{includeUnknown=uc.checked;store('includeUnknownV41',includeUnknown);render()};let gl=el('label',null,$('filters').parentNode),gc=el('input',null,gl);gc.type='checkbox';gc.checked=includeGuide;gl.append(document.createTextNode('Includi categorie indicate solo nella guida tecnica'));gc.onchange=()=>{includeGuide=gc.checked;store('includeGuideV42',includeGuide);render()};const css=el('style',null,document.head);css.textContent='article .competition{border-top:1px solid #444;margin-top:12px;padding-top:12px} .competition button{display:block;margin-top:8px} article h3{overflow-wrap:anywhere} article .row{align-items:center} .o3-search{margin:12px 0}.o3-search label{flex:1;min-width:180px}.o3-search input{flex:1;min-width:0;width:100%}.o3-plan{background:#222;border:1px solid #444;border-radius:8px;padding:12px;margin:12px 0}.o3-plan h2{margin:0 0 8px}.o3-plan p{margin:8px 0}.o3-plan textarea{width:100%;margin-top:8px;background:#141414;color:#eee;border:1px solid #555;padding:8px;font:inherit}.o3-team{border-top:1px solid #444;margin-top:16px;padding-top:12px}.o3-team .row{margin:10px 0;align-items:center}.o3-team .row a{padding:10px 0}.selected-plan{border-color:#fbd400;color:#fbd400}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}@media(max-width:500px){main{padding:12px}h1{font-size:21px}article{padding:12px}fieldset{min-width:0}button{min-height:44px}}';initPlanning();drawFilters();profileList();render();refresh();refreshTeam();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});initPushPanel();
 
 // Personal single-device notifications: public site never receives or stores secrets.
 async function initPushPanel(){
