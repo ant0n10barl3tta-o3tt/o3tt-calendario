@@ -224,15 +224,117 @@ async function shareTeamLink(){
  if(navigator.share){try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}}
  teamFallback(text,'Copia questo messaggio e invialo ai genitori.','link');
 }
+// Restricted, personal publisher. The token exists only in this page's closure.
+// It is NEVER persisted, logged, copied, included in a URL or sent to myFITri.
+const GITHUB_API='https://api.github.com/repos/ant0n10barl3tta-o3tt/o3tt-calendario';
+const GITHUB_RUNS='https://github.com/ant0n10barl3tta-o3tt/o3tt-calendario/actions/runs/';
+const TOKEN_PAGE='https://github.com/settings/personal-access-tokens/new';
+const apiHeaders=()=>({'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'});
+const equalIDs=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&JSON.stringify([...a].sort())===JSON.stringify([...b].sort());
+const publishedMatches=(info,request)=>equalIDs(info?.seasons?.[String(request.year)]?.ids,request.ids);
+async function apiRequest(url,options={},fetcher=fetch){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+ try{return await fetcher(url,{...options,signal:controller.signal})}finally{clearTimeout(timer)}
+}
+async function submitTeamPlan(token,request,fetcher=fetch){
+ const h={...apiHeaders(),'Authorization':'Bearer '+token,'Content-Type':'application/json'};
+ const r=await apiRequest(GITHUB_API+'/actions/workflows/calendar.yml/dispatches',{
+   method:'POST',headers:h,body:JSON.stringify({ref:'main',inputs:{team_plan:JSON.stringify(request),test_push:false},return_run_details:true}),
+   cache:'no-store',credentials:'omit',redirect:'error'
+ },fetcher);
+ if(r.status===204)return {id:null};
+ if(r.status===200){
+   let body={};try{body=await r.json()}catch{}
+   const id=String(body.workflow_run_id??'');return {id:/^\d{1,20}$/.test(id)?id:null};
+ }
+ const messages={401:'Autorizzazione scaduta o token non valido. Sblocca nuovamente la pubblicazione.',403:'Token non autorizzato o limite GitHub raggiunto. Controlla il permesso Actions: Read and write.',404:'Repository o workflow non accessibile con questo token.',422:'GitHub ha rifiutato il programma. Verifica stagione e selezioni.'};
+ const err=Error(messages[r.status]||'GitHub ha restituito HTTP '+r.status+'. Controlla l’esecuzione prima di riprovare.');err.httpStatus=r.status;throw err;
+}
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function initPublisher(section){
+ // Lexical scope limits accidental exposure; page reload, sign-out or timer clear the credential.
+ let token='',expires=0,expiryTimer=null,busy=false;
+ const top=el('div',null,section);top.className='row o3-publish';
+ const publish=el('button','Pubblica calendario squadra',top);publish.className='primary-publish';
+ const lock=el('button','Blocca pubblicazione',top);lock.hidden=true;
+ const state=el('p','Pubblicazione protetta. Sblocca per iniziare.',section);state.setAttribute('role','status');
+ const job=el('a','Apri esecuzione GitHub',section);job.target='_blank';job.rel='noopener';job.hidden=true;
+ const panel=el('details',null,section);el('summary','Accesso tecnico',panel);
+ el('small','Usa un token GitHub fine-grained, limitato a questo repository e al permesso Actions in lettura/scrittura. Rimane in memoria per 30 minuti al massimo; non viene salvato nell’app.',panel);
+ const create=el('a','Crea token su GitHub',panel);create.href=TOKEN_PAGE;create.target='_blank';create.rel='noopener';
+ const label=el('label',null,panel);label.className='o3-token';el('span','Token personale GitHub',label);
+ const input=el('input',null,label);input.type='password';input.autocomplete='off';input.spellcheck=false;input.autocapitalize='none';input.placeholder='github_pat_…';input.setAttribute('aria-label','Token personale GitHub');
+ const enable=el('button','Sblocca pubblicazione',panel);
+ const authStatus=el('p',null,panel);authStatus.setAttribute('role','status');
+ function clear(reason){
+   token='';expires=0;input.value='';if(expiryTimer!==null){clearTimeout(expiryTimer);expiryTimer=null}
+   lock.hidden=true;enable.disabled=false;authStatus.textContent=reason||'Pubblicazione bloccata.';
+   if(!busy)state.textContent='Pubblicazione protetta. Sblocca per iniziare.';
+ }
+ function unlocked(){if(token&&Date.now()<expires)return true;if(token)clear('Sessione scaduta.');return false}
+ function authorize(){
+   const value=input.value.trim();input.value='';
+   if(!/^github_pat_[A-Za-z0-9_]{20,}$/.test(value)){authStatus.textContent='Inserisci un token fine-grained GitHub valido, non un token classico.';return}
+   token=value;expires=Date.now()+30*60*1000;
+   if(expiryTimer!==null)clearTimeout(expiryTimer);
+   expiryTimer=setTimeout(()=>clear('Sessione scaduta. Sblocca nuovamente per pubblicare.'),30*60*1000);
+   lock.hidden=false;enable.disabled=true;authStatus.textContent='Token caricato per questa sessione.';
+   panel.open=false;state.textContent='Pubblicazione sbloccata. Premi Pubblica calendario squadra.';
+ }
+ enable.onclick=authorize;lock.onclick=()=>clear('Pubblicazione bloccata.');
+ if(typeof window.addEventListener==='function')window.addEventListener('pagehide',()=>clear('Sessione terminata.'));
+ function finish(text){state.textContent=text;busy=false;publish.disabled=false;}
+ async function monitor(request,id){
+   let runOK=false;
+   for(let i=0;i<24;i++){
+     if(id&&!runOK){
+       try{
+         const r=await apiRequest(GITHUB_API+'/actions/runs/'+id,{headers:apiHeaders(),cache:'no-store',credentials:'omit',redirect:'error'});
+         if(r.ok){let x=await r.json();if(x.status==='completed'){
+           if(x.conclusion!=='success'){await refreshTeam();finish(publishedMatches(teamInfo,request)?'Programma presente sul calendario pubblico; il workflow segnala però un errore. Controlla l’esecuzione.':'Pubblicazione non riuscita. Il programma precedente resta disponibile. Controlla l’esecuzione GitHub.');return}
+           runOK=true;
+         }}
+       }catch{}
+     }
+     await refreshTeam();
+     if(publishedMatches(teamInfo,request)){
+       finish('✓ Programma '+request.year+' pubblicato ('+request.ids.length+' competizioni). I genitori riceveranno gli aggiornamenti secondo i tempi del loro calendario.');return
+     }
+     state.textContent=runOK?'Workflow completato. Attendo la pubblicazione su GitHub Pages…':'Pubblicazione in corso…';
+     await pause(8000);
+   }
+   finish('Pubblicazione non ancora verificata. Aggiorna l’app e controlla lo stato prima di inviare nuovamente il programma.');
+ }
+ publish.onclick=async()=>{
+   if(busy)return;
+   if(!unlocked()){panel.open=true;input.focus();authStatus.textContent='Inserisci il token personale e premi Sblocca pubblicazione.';return}
+   const request={year,ids:teamIDs()};
+   if(publishedMatches(teamInfo,request)){state.textContent='Il programma selezionato risulta già pubblicato.';return}
+   if(!confirm(request.ids.length?'Pubblicare '+request.ids.length+' competizioni della stagione '+request.year+' nel calendario pubblico della squadra?':'Svuotare il calendario condiviso per la stagione '+request.year+'? Le altre stagioni restano invariate.'))return;
+   busy=true;publish.disabled=true;job.hidden=true;
+   state.textContent='Invio del programma a GitHub…';
+   try{
+     const result=await submitTeamPlan(token,request);
+     if(result.id){job.href=GITHUB_RUNS+result.id;job.hidden=false}
+     state.textContent='Richiesta accettata da GitHub. Attendo il calendario pubblico…';
+     await monitor(request,result.id);
+   }catch(e){
+     if(e.httpStatus===401||e.httpStatus===403||e.httpStatus===404)clear('Controlla token e permessi.');
+     finish(e.httpStatus?e.message:'Connessione interrotta o risposta non verificabile. Controlla lo stato del programma o GitHub prima di riprovare.');
+   }
+ };
+}
 function initTeamCalendar(parent){
  const section=el('section',null,parent);section.className='o3-team';
  el('h3','Calendario condiviso della squadra',section);
  teamStatus=el('p','Verifica del programma pubblicato…',section);teamStatus.setAttribute('role','status');
  el('small','Il link mostra soltanto le gare pubblicate, è accessibile a chiunque lo conosca e si aggiorna durante le sincronizzazioni FITri. Le selezioni personali non vengono pubblicate automaticamente.',section);
- let row=el('div',null,section);row.className='row';
+ initPublisher(section);
+ const manual=el('details',null,section);el('summary','Pubblicazione manuale di riserva',manual);
+ let row=el('div',null,manual);row.className='row';
  const code=el('button','Copia programma da pubblicare',row);code.onclick=copyTeamCode;
  const git=el('a','Apri GitHub per pubblicare',row);git.href=TEAM_WORKFLOW;git.target='_blank';git.rel='noopener';
- el('small','Su GitHub: Run workflow → incolla il codice in team_plan → Run workflow. Per rimuovere tutte le gare di una stagione, pubblica la selezione vuota.',section);
+ el('small','Su GitHub: Run workflow → incolla il codice in team_plan → Run workflow. Per rimuovere tutte le gare di una stagione, pubblica la selezione vuota.',manual);
  row=el('div',null,section);row.className='row';
  for(const [text,fn] of [['Copia link calendario',copyTeamLink],['Condividi link ai genitori',shareTeamLink]]){
   const b=el('button',text,row);b.onclick=fn;
@@ -312,7 +414,7 @@ function render(){
  $('status').textContent='Ultima acquisizione valida: '+(data.updatedAt?new Date(data.updatedAt).toLocaleString('it-IT',{timeZone:'Europe/Rome'}):'mai')+(data.partial?' · dati parziali':'')+(age>36?' · ATTENZIONE: dati non aggiornati da oltre 36 ore':'');
 }
 function ics(e){let esc=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),d=e.deadline.slice(0,10).replaceAll('-',''),s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//O3TT//Gare//IT','BEGIN:VEVENT','UID:'+esc(e.id)+'-deadline@o3tt','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),'DTSTART;VALUE=DATE:'+d,'SUMMARY:'+esc('Scadenza iscrizioni: '+e.title),'DESCRIPTION:'+esc('Verificare orario sulla fonte FITri '+(e.url||''))];for(let n of [15,7,3,1])s.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Scadenza iscrizioni','TRIGGER:-P'+n+'D','END:VALARM');s.push('END:VEVENT','END:VCALENDAR');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s.join('\r\n')+'\r\n'],{type:'text/calendar'}));a.download='scadenza.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function validate(d){if(!Array.isArray(d.events)||!d.events.every(e=>typeof e.id==='string'&&typeof e.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)))throw Error('Formato non valido');return d}async function refresh(){try{let r=await fetch('calendar.json',{cache:'no-store'});if(!r.ok)throw Error();let d=validate(await r.json());if(d.updatedAt&&(!data.updatedAt||Date.parse(d.updatedAt)>=Date.parse(data.updatedAt))){data=d;store('dataset',data)}render()}catch{render();$('status').append(' · aggiornamento non riuscito; dati locali conservati')}}function profileList(){let p=$('profiles');p.replaceChildren();el('option','Profili salvati',p).value='';for(let k of Object.keys(profiles))el('option',k,p).value=k}for(let y=season-2;y<=season+2;y++)el('option',y,$('year')).value=y;$('year').value=year;$('year').onchange=()=>{year=Number($('year').value);store('yearV4',year);render()};$('clear').onclick=()=>{filters={};searchText='';if(searchInput)searchInput.value='';store('filters',filters);drawFilters();render()};$('save').onclick=()=>{let n=$('profileName').value.trim();if(n){profiles[n]=JSON.parse(JSON.stringify(filters));store('profiles',profiles);profileList()}};$('profiles').onchange=()=>{if($('profiles').value){filters=JSON.parse(JSON.stringify(profiles[$('profiles').value]));store('filters',filters);drawFilters();render()}};$('delete').onclick=()=>{delete profiles[$('profiles').value];store('profiles',profiles);profileList()};for(let k of ['all','due','fav'])$(k).onclick=()=>{mode=k;for(let j of ['all','due','fav'])$(j).classList.toggle('active',j===k);render()};$('refresh').onclick=()=>{refresh();refreshTeam()};$('import').onchange=async e=>{try{data=validate(JSON.parse(await e.target.files[0].text()));store('dataset',data);render()}catch{alert('File non valido')}};document.querySelector('main > details').open=false;el('small','Versione 4.5',document.querySelector('main'));let fl=el('label',null,$('year').parentNode.parentNode),fc=el('input',null,fl);fc.type='checkbox';fc.checked=future;fl.append(document.createTextNode('Solo gare future'));fc.onchange=()=>{future=fc.checked;store('futureV4',future);render()};let ul=el('label',null,$('filters').parentNode),uc=el('input',null,ul);uc.type='checkbox';uc.checked=includeUnknown;ul.append(document.createTextNode('Includi categorie da verificare'));uc.onchange=()=>{includeUnknown=uc.checked;store('includeUnknownV41',includeUnknown);render()};let gl=el('label',null,$('filters').parentNode),gc=el('input',null,gl);gc.type='checkbox';gc.checked=includeGuide;gl.append(document.createTextNode('Includi categorie indicate solo nella guida tecnica'));gc.onchange=()=>{includeGuide=gc.checked;store('includeGuideV42',includeGuide);render()};const css=el('style',null,document.head);css.textContent='article .competition{border-top:1px solid #444;margin-top:12px;padding-top:12px} .competition button{display:block;margin-top:8px} article h3{overflow-wrap:anywhere} article .row{align-items:center} .o3-search{margin:12px 0}.o3-search label{flex:1;min-width:180px}.o3-search input{flex:1;min-width:0;width:100%}.o3-plan{background:#222;border:1px solid #444;border-radius:8px;padding:12px;margin:12px 0}.o3-plan h2{margin:0 0 8px}.o3-plan p{margin:8px 0}.o3-plan textarea{width:100%;margin-top:8px;background:#141414;color:#eee;border:1px solid #555;padding:8px;font:inherit}.o3-team{border-top:1px solid #444;margin-top:16px;padding-top:12px}.o3-team .row{margin:10px 0;align-items:center}.o3-team .row a{padding:10px 0}.selected-plan{border-color:#fbd400;color:#fbd400}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}@media(max-width:500px){main{padding:12px}h1{font-size:21px}article{padding:12px}fieldset{min-width:0}button{min-height:44px}}';initPlanning();drawFilters();profileList();render();refresh();refreshTeam();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});initPushPanel();
+function validate(d){if(!Array.isArray(d.events)||!d.events.every(e=>typeof e.id==='string'&&typeof e.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)))throw Error('Formato non valido');return d}async function refresh(){try{let r=await fetch('calendar.json',{cache:'no-store'});if(!r.ok)throw Error();let d=validate(await r.json());if(d.updatedAt&&(!data.updatedAt||Date.parse(d.updatedAt)>=Date.parse(data.updatedAt))){data=d;store('dataset',data)}render()}catch{render();$('status').append(' · aggiornamento non riuscito; dati locali conservati')}}function profileList(){let p=$('profiles');p.replaceChildren();el('option','Profili salvati',p).value='';for(let k of Object.keys(profiles))el('option',k,p).value=k}for(let y=season-2;y<=season+2;y++)el('option',y,$('year')).value=y;$('year').value=year;$('year').onchange=()=>{year=Number($('year').value);store('yearV4',year);render()};$('clear').onclick=()=>{filters={};searchText='';if(searchInput)searchInput.value='';store('filters',filters);drawFilters();render()};$('save').onclick=()=>{let n=$('profileName').value.trim();if(n){profiles[n]=JSON.parse(JSON.stringify(filters));store('profiles',profiles);profileList()}};$('profiles').onchange=()=>{if($('profiles').value){filters=JSON.parse(JSON.stringify(profiles[$('profiles').value]));store('filters',filters);drawFilters();render()}};$('delete').onclick=()=>{delete profiles[$('profiles').value];store('profiles',profiles);profileList()};for(let k of ['all','due','fav'])$(k).onclick=()=>{mode=k;for(let j of ['all','due','fav'])$(j).classList.toggle('active',j===k);render()};$('refresh').onclick=()=>{refresh();refreshTeam()};$('import').onchange=async e=>{try{data=validate(JSON.parse(await e.target.files[0].text()));store('dataset',data);render()}catch{alert('File non valido')}};document.querySelector('main > details').open=false;el('small','Versione 4.6',document.querySelector('main'));let fl=el('label',null,$('year').parentNode.parentNode),fc=el('input',null,fl);fc.type='checkbox';fc.checked=future;fl.append(document.createTextNode('Solo gare future'));fc.onchange=()=>{future=fc.checked;store('futureV4',future);render()};let ul=el('label',null,$('filters').parentNode),uc=el('input',null,ul);uc.type='checkbox';uc.checked=includeUnknown;ul.append(document.createTextNode('Includi categorie da verificare'));uc.onchange=()=>{includeUnknown=uc.checked;store('includeUnknownV41',includeUnknown);render()};let gl=el('label',null,$('filters').parentNode),gc=el('input',null,gl);gc.type='checkbox';gc.checked=includeGuide;gl.append(document.createTextNode('Includi categorie indicate solo nella guida tecnica'));gc.onchange=()=>{includeGuide=gc.checked;store('includeGuideV42',includeGuide);render()};const css=el('style',null,document.head);css.textContent='article .competition{border-top:1px solid #444;margin-top:12px;padding-top:12px} .competition button{display:block;margin-top:8px} article h3{overflow-wrap:anywhere} article .row{align-items:center} .o3-search{margin:12px 0}.o3-search label{flex:1;min-width:180px}.o3-search input{flex:1;min-width:0;width:100%}.o3-plan{background:#222;border:1px solid #444;border-radius:8px;padding:12px;margin:12px 0}.o3-plan h2{margin:0 0 8px}.o3-plan p{margin:8px 0}.o3-plan textarea{width:100%;margin-top:8px;background:#141414;color:#eee;border:1px solid #555;padding:8px;font:inherit}.o3-team{border-top:1px solid #444;margin-top:16px;padding-top:12px}.o3-team .row{margin:10px 0;align-items:center}.o3-team .row a{padding:10px 0}.o3-publish{margin:12px 0}.primary-publish{background:#fbd400!important;color:#111!important;border-color:#fbd400!important;font-weight:700}.o3-token{display:flex;flex-direction:column;align-items:stretch;width:100%;margin:12px 0}.o3-token input{width:100%;min-width:0}.o3-team details a{display:inline-block;margin:8px 0}.selected-plan{border-color:#fbd400;color:#fbd400}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}@media(max-width:500px){main{padding:12px}h1{font-size:21px}article{padding:12px}fieldset{min-width:0}button{min-height:44px}}';initPlanning();drawFilters();profileList();render();refresh();refreshTeam();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});initPushPanel();
 
 // Personal single-device notifications: public site never receives or stores secrets.
 async function initPushPanel(){
