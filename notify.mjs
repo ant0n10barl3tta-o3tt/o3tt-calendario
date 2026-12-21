@@ -1,5 +1,6 @@
-import {readFile} from 'node:fs/promises';
+import {readFile,writeFile,rename} from 'node:fs/promises';
 const localDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date());
+const STATE='notification-state.json';
 const localHour=()=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:'Europe/Rome'}).format(new Date());
 const distance=(a,b)=>Math.round((Date.parse(a+'T00:00:00Z')-Date.parse(b+'T00:00:00Z'))/86400000);
 function matches(e,settings){
@@ -24,11 +25,22 @@ function build(data,settings,{today=localDay(),reminders=true,changes=true}={}){
    const d=distance(e.deadline,today);if((settings.days||[15,7,3,1]).includes(d))add(e,'Iscrizioni tra '+d+(d===1?' giorno':' giorni'));
  }
  if(changes)for(const c of data.changes||[]){
-   const e=byId.get(c.id);if(!e||e.date<today||e.circuitOnly||!(matches(e,settings)||(c.previous&&matches(c.previous,settings))))continue;
+   const e=byId.get(c.id)||c.current||c.previous;if(!e||e.date<today||e.circuitOnly||!([e,c.current,c.previous].filter(Boolean).some(x=>matches(x,settings))))continue;
    if(c.kind==='Nuova gara'&&settings.newEvents===false||c.kind!=='Nuova gara'&&settings.changes===false)continue;
    add(e,c.kind==='Nuova gara'?'Nuova manifestazione':c.kind);
  }
  return [...map.values()].map(g=>g.title+' — '+[...g.notes].join('; '));
+}
+// The cursor contains only dates, never subscription data, keys or interests.
+async function readState(){
+ try{return JSON.parse(await readFile(STATE,'utf8'))}catch(e){if(e.code==='ENOENT')return {};throw Error('Stato notifiche non leggibile')}
+}
+function pending(data,state){
+ return (data.changeHistory||[]).filter(c=>c.recordedAt&&(!state.lastChangeAt||c.recordedAt>state.lastChangeAt));
+}
+async function advance(data,state,reminders,today){
+ const next={lastChangeAt:data.updatedAt||state.lastChangeAt||null,lastReminderDate:reminders?today:state.lastReminderDate||null};
+ await writeFile(STATE+'.tmp',JSON.stringify(next,null,2)+'\n');await rename(STATE+'.tmp',STATE);
 }
 async function main(){
  if(!process.env.O3TT_PUSH_CONFIG){console.log('Push non configurato');return}
@@ -40,14 +52,17 @@ async function main(){
  if(endpoint.protocol!=='https:'||!/(^|\.)(push\.apple\.com|push\.services\.mozilla\.com|fcm\.googleapis\.com|notify\.windows\.com)$/.test(endpoint.hostname))throw Error('Provider push non riconosciuto');
  const mode=process.env.O3TT_PUSH_MODE||'scheduled';
  const data=JSON.parse(await readFile('public/calendar.json','utf8'));
- let lines=mode==='test'?['Notifica di prova: il servizio O3TT è collegato.']:mode==='error'?['Sincronizzazione FITri non riuscita. Consulta l’ultima acquisizione nell’app.']:build(data,settings,{reminders:process.env.O3TT_REMINDERS==='true',changes:true});
- if(!lines.length){console.log('Nessuna notifica da inviare');return}
+ const state=mode==='scheduled'?await readState():{},today=localDay();
+ const reminders=mode==='scheduled'&&process.env.O3TT_REMINDERS==='true'&&state.lastReminderDate!==today;
+ let lines=mode==='test'?['Notifica di prova: il servizio O3TT è collegato.']:mode==='error'?['Sincronizzazione FITri non riuscita. Consulta l’ultima acquisizione nell’app.']:build({...data,changes:pending(data,state)},settings,{today,reminders,changes:true});
+ if(!lines.length){console.log('Nessuna notifica da inviare');if(mode==='scheduled')await advance(data,state,reminders,today);return}
  const {default:webpush}=await import('web-push');
  const body=(lines.slice(0,3).join('\n')+(lines.length>3?'\n+'+(lines.length-3)+' altre manifestazioni':'')).slice(0,800);
  try{
  await webpush.sendNotification(subscription,JSON.stringify({title:mode==='test'?'O3TT – Test notifiche':'O3TT – Calendario gare',body,tag:'o3tt-'+mode+'-'+localDay()+'-'+localHour()}),{vapidDetails:{subject:'https://ant0n10barl3tta-o3tt.github.io/o3tt-calendario/',publicKey,privateKey},TTL:43200,timeout:15000});
  console.log('Notifica inviata al servizio push');
  }catch(e){if([404,410].includes(e.statusCode))throw Error('Iscrizione push scaduta: configurarla nuovamente');throw Error('Invio push non riuscito (codice '+(Number(e.statusCode)||'non disponibile')+')')}
+ if(mode==='scheduled')await advance(data,state,reminders,today);
 }
 if(process.argv.includes('--test')){
  const assert=(await import('node:assert/strict')).default;
@@ -56,5 +71,8 @@ if(process.argv.includes('--test')){
  assert.equal(build(d,{filters:{region:['Puglia'],categories:['RA']}},{today:'2027-01-01'}).length,1);
  assert.ok(build(d,{filters:{region:['Puglia']}},{today:'2027-01-01'})[0].includes('15 giorni'));
  assert.equal(build({events:[{...e,status:'Annullata'}],changes:[]},{},{today:'2027-01-01'}).length,0);
+ assert.equal(pending({changeHistory:[{recordedAt:'2026-12-20'},{recordedAt:'2026-12-21'}]},{lastChangeAt:'2026-12-20'}).length,1);
+ assert.equal(pending({changeHistory:[{recordedAt:'2026-12-20'}]},{}).length,1);
+ assert.equal(build({...d,changes:[{id:'1',kind:'Modifica',previous:{...e,region:'Lazio'}}]},{filters:{region:['Lazio']}},{today:'2027-01-01',reminders:false})[0],'Gara A — Modifica');
  console.log('Test notifiche superati');
 }else main().catch(e=>{console.error(e.message);process.exitCode=1});
