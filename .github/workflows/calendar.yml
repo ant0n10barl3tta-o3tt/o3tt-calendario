@@ -1,10 +1,16 @@
 name: Calendario FITri
 on:
   workflow_dispatch:
+    inputs:
+      test_push:
+        description: Invia una notifica di prova al dispositivo configurato
+        type: boolean
+        default: false
   schedule:
-    # UTC: both possible Italian offsets; the job checks local time.
-    - cron: '5 22,23 * * *'
-    - cron: '0 10,11 * * *'
+    - cron: '5 0 * * *'
+      timezone: Europe/Rome
+    - cron: '0 12 * * *'
+      timezone: Europe/Rome
   push:
     branches: [main]
     paths-ignore: ['public/calendar.json']
@@ -18,22 +24,27 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PUSH_ENABLED: ${{ secrets.O3TT_PUSH_CONFIG != '' }}
     steps:
       - uses: actions/checkout@v4
-      - id: timing
-        run: |
-          H=$(TZ=Europe/Rome date +%H)
-          if [ '${{ github.event_name }}' != schedule ] || [ "$H" = 00 ] || [ "$H" = 12 ]; then echo 'run=yes' >> "$GITHUB_OUTPUT"; fi
+        with:
+          ref: main
       - uses: actions/setup-node@v4
-        if: steps.timing.outputs.run == 'yes'
         with:
           node-version: 22
-      - if: steps.timing.outputs.run == 'yes'
-        run: node --version
-      - if: steps.timing.outputs.run == 'yes'
-        run: npm run sync
+      - name: Verifica lettore PDF
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y poppler-utils || echo 'Lettore PDF non disponibile: acquisizione API conservata'
+          fi
+      - name: Acquisizione FITri
+        id: acquire
+        run: node sync.mjs
         continue-on-error: true
-      - if: steps.timing.outputs.run == 'yes'
+      - name: Salva calendario
+        if: steps.acquire.outcome == 'success'
         run: |
           git config user.name 'O3TT calendar bot'
           git config user.email 'actions@users.noreply.github.com'
@@ -43,3 +54,19 @@ jobs:
         with:
           path: public
       - uses: actions/deploy-pages@v4
+      - name: Prepara Web Push
+        id: pushdep
+        if: env.PUSH_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.test_push == true)
+        run: npm install --no-save --ignore-scripts --package-lock=false web-push@3.6.7
+        continue-on-error: true
+      - name: Invia notifiche private
+        if: steps.pushdep.outcome == 'success'
+        env:
+          O3TT_PUSH_CONFIG: ${{ secrets.O3TT_PUSH_CONFIG }}
+          O3TT_PUSH_MODE: ${{ inputs.test_push == true && 'test' || steps.acquire.outcome != 'success' && 'error' || 'scheduled' }}
+          O3TT_REMINDERS: ${{ github.event.schedule == '0 12 * * *' }}
+        run: node notify.mjs
+        continue-on-error: true
+      - name: Verifica risultato acquisizione
+        if: steps.acquire.outcome != 'success'
+        run: exit 1
