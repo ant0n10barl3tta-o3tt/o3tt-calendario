@@ -6,6 +6,11 @@ on:
         description: Invia una notifica di prova al dispositivo configurato
         type: boolean
         default: false
+      team_plan:
+        description: Codice programma squadra copiato dall'app (lascia vuoto per non modificare)
+        type: string
+        required: false
+        default: ''
   schedule:
     - cron: '5 0 * * *'
       timezone: Europe/Rome
@@ -13,7 +18,7 @@ on:
       timezone: Europe/Rome
   push:
     branches: [main]
-    paths-ignore: ['public/calendar.json', 'notification-state.json']
+    paths-ignore: ['public/calendar.json', 'notification-state.json', 'team-plan.json', 'public/o3tt-gare.ics', 'public/team-calendar.json']
 permissions:
   contents: write
   pages: write
@@ -50,6 +55,26 @@ jobs:
           git config user.email 'actions@users.noreply.github.com'
           git add public/calendar.json
           if ! git diff --cached --quiet; then git commit -m 'Aggiornamento calendario'; git push; fi
+      - name: Genera calendario squadra
+        id: team
+        if: steps.acquire.outcome == 'success'
+        env:
+          TEAM_PLAN_INPUT: ${{ inputs.team_plan }}
+        run: node team-calendar.mjs
+        continue-on-error: true
+      - name: Salva calendario squadra
+        if: steps.team.outcome == 'success'
+        run: |
+          git config user.name 'O3TT calendar bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add team-plan.json public/o3tt-gare.ics public/team-calendar.json
+          if ! git diff --cached --quiet; then git commit -m 'Aggiornamento calendario squadra'; git push; fi
+      - name: Ripristina calendario squadra precedente dopo errore
+        if: steps.team.outcome == 'failure'
+        run: |
+          for f in team-plan.json public/o3tt-gare.ics public/team-calendar.json; do
+            if git ls-files --error-unmatch "$f" >/dev/null 2>&1; then git restore -- "$f"; else rm -f -- "$f"; fi
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
@@ -75,6 +100,6 @@ jobs:
             git add notification-state.json
             if ! git diff --cached --quiet; then git commit -m 'Aggiornamento stato notifiche'; git push; fi
           fi
-      - name: Verifica risultato acquisizione
-        if: steps.acquire.outcome != 'success'
+      - name: Verifica risultato acquisizione e calendario squadra
+        if: steps.acquire.outcome != 'success' || steps.team.outcome == 'failure'
         run: exit 1
