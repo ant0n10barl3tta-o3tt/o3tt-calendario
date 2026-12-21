@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T23:36:32.407Z",
+  "updatedAt": "2026-12-21T11:37:44.329Z",
   "partial": true,
   "source": "https://cms.myfitri.it/api/eventi",
   "events": [
@@ -9670,6 +9670,366 @@
         "giovanile": true,
         "regionale_prom": false,
         "campionato": false,
+        "regionale": false
+      },
+      "url": "https://www.myfitri.it/calendario"
+    },
+    {
+      "id": "12152",
+      "eventId": "4221",
+      "title": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON JUNIOR",
+      "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+      "date": "2027-01-16",
+      "circuitSource": null,
+      "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+      "region": "Valle d’Aosta/Vallée d'Aoste",
+      "discipline": [
+        "Altro"
+      ],
+      "disciplineOfficial": "WinterTriathlon",
+      "categories": [
+        "JU"
+      ],
+      "types": [
+        "Campionato Italiano"
+      ],
+      "deadline": "2027-01-12",
+      "deadlineOriginal": "12/01/2027 23:30",
+      "formula": [
+        "Da verificare"
+      ],
+      "status": "Confermata",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1800441016&sig=f3a1c9ed107cd3f4b281584f6a7d87ae41e8ebd1a7b6c2a64d414ee0e1fc7aed",
+      "information": "",
+      "circuit": "NESSUNO",
+      "sourceFlags": {
+        "giovanile": true,
+        "regionale_prom": false,
+        "campionato": true,
+        "regionale": false
+      },
+      "url": "https://www.myfitri.it/calendario"
+    },
+    {
+      "id": "12153",
+      "eventId": "4221",
+      "title": "GRANPARADISO SUZUKI WINTER TRIATHLON GIOVANISSIMI",
+      "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+      "date": "2027-01-16",
+      "circuitSource": null,
+      "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+      "region": "Valle d’Aosta/Vallée d'Aoste",
+      "discipline": [
+        "Altro"
+      ],
+      "disciplineOfficial": "WinterTriathlon",
+      "categories": [
+        "Da verificare"
+      ],
+      "types": [
+        "Da verificare"
+      ],
+      "deadline": "2027-01-12",
+      "deadlineOriginal": "12/01/2027 23:30",
+      "formula": [
+        "Da verificare"
+      ],
+      "status": "Confermata",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1800441016&sig=f3a1c9ed107cd3f4b281584f6a7d87ae41e8ebd1a7b6c2a64d414ee0e1fc7aed",
+      "information": "",
+      "circuit": "NESSUNO",
+      "sourceFlags": {
+        "giovanile": true,
+        "regionale_prom": false,
+        "campionato": false,
+        "regionale": false
+      },
+      "url": "https://www.myfitri.it/calendario"
+    },
+    {
+      "id": "12203",
+      "eventId": "4221",
+      "title": "CAMPIONATO ITALIANO WINTER TRIATHLON YOUTH A",
+      "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+      "date": "2027-01-17",
+      "circuitSource": null,
+      "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+      "region": "Valle d’Aosta/Vallée d'Aoste",
+      "discipline": [
+        "Altro"
+      ],
+      "disciplineOfficial": "WinterTriathlon",
+      "categories": [
+        "YA"
+      ],
+      "types": [
+        "Campionato Italiano"
+      ],
+      "deadline": null,
+      "deadlineOriginal": null,
+      "formula": [
+        "Da verificare"
+      ],
+      "status": "Confermata",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1800441016&sig=f3a1c9ed107cd3f4b281584f6a7d87ae41e8ebd1a7b6c2a64d414ee0e1fc7aed",
+      "information": "",
+      "circuit": "NESSUNO",
+      "sourceFlags": {
+        "giovanile": true,
+        "regionale_prom": false,
+        "campionato": true,
+        "regionale": false
+      },
+      "url": "https://www.myfitri.it/calendario"
+    },
+    {
+      "id": "12206",
+      "eventId": "4221",
+      "title": "CAMPIONATI ITALIANI GIOVANI WINTER TRIATHLON YOUTH B",
+      "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+      "date": "2027-01-17",
+      "circuitSource": null,
+      "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+      "region": "Valle d’Aosta/Vallée d'Aoste",
+      "discipline": [
+        "Altro"
+      ],
+      "disciplineOfficial": "WinterTriathlon",
+      "categories": [
+        "YB"
+      ],
+      "types": [
+        "Campionato Italiano"
+      ],
+      "deadline": null,
+      "deadlineOriginal": null,
+      "formula": [
+        "Da verificare"
+      ],
+      "status": "Confermata",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1800441016&sig=f3a1c9ed107cd3f4b281584f6a7d87ae41e8ebd1a7b6c2a64d414ee0e1fc7aed",
+      "information": "",
+      "circuit": "NESSUNO",
+      "sourceFlags": {
+        "giovanile": true,
+        "regionale_prom": false,
+        "campionato": true,
+        "regionale": false
+      },
+      "url": "https://www.myfitri.it/calendario"
+    },
+    {
+      "id": "12113",
+      "eventId": "4199",
+      "title": "WINTER TRIATHLON GIOVANILE",
+      "eventTitle": "6° WINTER TRIATHLON PREDAZZO - CAMPIONATI ITALIANI A SQUADRE",
+      "date": "2027-02-14",
+      "circuitSource": null,
+      "place": "Predazzo - Trento - pista da fondo",
+      "region": "Trentino-Alto Adige/Südtirol",
+      "discipline": [
+        "Altro"
+      ],
+      "disciplineOfficial": "WinterTriathlon",
+      "categories": [
+        "Da verificare"
+      ],
+      "types": [
+        "Promozionale"
+      ],
+      "deadline": "2027-02-10",
+      "deadlineOriginal": "10/02/2027 23:30",
+      "formula": [
+        "Da verificare"
+      ],
+      "status": "Confermata",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008651EB.pdf&exp=1800441016&sig=240b328662b0d05f5da8e5347db1b29be9b883765935091153c9e5f07f8d46c5",
+      "information": "",
+      "circuit": "NESSUNO",
+      "sourceFlags": {
+        "giovanile": true,
+        "regionale_prom": true,
+        "campionato": false,
+        "regionale": false
+      },
+      "url": "https://www.myfitri.it/calendario"
+    },
+    {
+      "id": "12175",
+      "eventId": "4237",
+      "title": "2° Winter Triathlon Monte Bondone Youth A",
+      "eventTitle": "2° Winter Triathlon Monte Bondone- CAMPIONATI ITALIANI WINTER TRIATHLON ASSOLUTO INDIVIDUALE E DI CATEGORIA",
+      "date": "2027-02-21",
+      "circuitSource": null,
+      "place": "Trento - Monte Bondone Località alle Viote",
+      "region": "Trentino-Alto Adige/Südtirol",
+      "discipline": [
+        "Altro"
+      ],
+      "disciplineOfficial": "WinterTriathlon",
+      "categories": [
+        "YA"
+      ],
+      "types": [
+        "Da verificare"
+      ],
+      "deadline": "2027-02-15",
+      "deadlineOriginal": "15/02/2027 23:59",
+      "formula": [
+        "Da verificare"
+      ],
+      "status": "Confermata",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008801EB.pdf&exp=1800441016&sig=6e8455e2ca26b4b082c3b49ebf464259cda273f2672000508d2a11d0f38a04e3",
+      "information": "",
+      "circuit": "NESSUNO",
+      "sourceFlags": {
+        "giovanile": true,
+        "regionale_prom": false,
+        "campionato": false,
+        "regionale": false
+      },
+      "url": "https://www.myfitri.it/calendario"
+    },
+    {
+      "id": "12211",
+      "eventId": "4237",
+      "title": "2° Winter Triathlon Monte Bondone KIDS",
+      "eventTitle": "2° Winter Triathlon Monte Bondone- CAMPIONATI ITALIANI WINTER TRIATHLON ASSOLUTO INDIVIDUALE E DI CATEGORIA",
+      "date": "2027-02-21",
+      "circuitSource": null,
+      "place": "Trento - Monte Bondone Località alle Viote",
+      "region": "Trentino-Alto Adige/Südtirol",
+      "discipline": [
+        "Triathlon"
+      ],
+      "disciplineOfficial": "Triathlon",
+      "categories": [
+        "Da verificare"
+      ],
+      "types": [
+        "Da verificare"
+      ],
+      "deadline": "2027-02-15",
+      "deadlineOriginal": "15/02/2027 00:00",
+      "formula": [
+        "Da verificare"
+      ],
+      "status": "Confermata",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008801EB.pdf&exp=1800441016&sig=6e8455e2ca26b4b082c3b49ebf464259cda273f2672000508d2a11d0f38a04e3",
+      "information": "",
+      "circuit": "NESSUNO",
+      "sourceFlags": {
+        "giovanile": true,
+        "regionale_prom": false,
+        "campionato": false,
+        "regionale": false
+      },
+      "url": "https://www.myfitri.it/calendario"
+    },
+    {
+      "id": "12193",
+      "eventId": "4223",
+      "title": "CAMPIONATO ITALIANO GIOVANI WINTER DUATHLON YOUTH B",
+      "eventTitle": "CAMPIONATO ITALIANO WINTER DUATHLON",
+      "date": "2027-02-27",
+      "circuitSource": null,
+      "place": "Alagna Valsesia - Vercelli - PISTA DI FONDO - Alagna Valsesia / Riva Valdobbia",
+      "region": "Piemonte",
+      "discipline": [
+        "Altro"
+      ],
+      "disciplineOfficial": "Winter Duathlon",
+      "categories": [
+        "YB"
+      ],
+      "types": [
+        "Campionato Italiano"
+      ],
+      "deadline": null,
+      "deadlineOriginal": null,
+      "formula": [
+        "Da verificare"
+      ],
+      "status": "Confermata",
+      "technicalGuide": "",
+      "information": "",
+      "circuit": "NESSUNO",
+      "sourceFlags": {
+        "giovanile": false,
+        "regionale_prom": false,
+        "campionato": true,
+        "regionale": false
+      },
+      "url": "https://www.myfitri.it/calendario"
+    },
+    {
+      "id": "12207",
+      "eventId": "4223",
+      "title": "CAMPIONATI ITALIANI GIOVANI WINTER DUATHLON JUNIOR",
+      "eventTitle": "CAMPIONATO ITALIANO WINTER DUATHLON",
+      "date": "2027-02-28",
+      "circuitSource": null,
+      "place": "Alagna Valsesia - Vercelli - PISTA DI FONDO - Alagna Valsesia / Riva Valdobbia",
+      "region": "Piemonte",
+      "discipline": [
+        "Altro"
+      ],
+      "disciplineOfficial": "Winter Duathlon",
+      "categories": [
+        "JU"
+      ],
+      "types": [
+        "Campionato Italiano"
+      ],
+      "deadline": null,
+      "deadlineOriginal": null,
+      "formula": [
+        "Da verificare"
+      ],
+      "status": "Confermata",
+      "technicalGuide": "",
+      "information": "",
+      "circuit": "NESSUNO",
+      "sourceFlags": {
+        "giovanile": true,
+        "regionale_prom": false,
+        "campionato": true,
+        "regionale": false
+      },
+      "url": "https://www.myfitri.it/calendario"
+    },
+    {
+      "id": "12208",
+      "eventId": "4223",
+      "title": "CAMPIONATI ITALIANI GIOVANI WINTER DUATHLON YOUTH A",
+      "eventTitle": "CAMPIONATO ITALIANO WINTER DUATHLON",
+      "date": "2027-02-28",
+      "circuitSource": null,
+      "place": "Alagna Valsesia - Vercelli - PISTA DI FONDO - Alagna Valsesia / Riva Valdobbia",
+      "region": "Piemonte",
+      "discipline": [
+        "Altro"
+      ],
+      "disciplineOfficial": "Winter Duathlon",
+      "categories": [
+        "YA"
+      ],
+      "types": [
+        "Campionato Italiano"
+      ],
+      "deadline": null,
+      "deadlineOriginal": null,
+      "formula": [
+        "Da verificare"
+      ],
+      "status": "Confermata",
+      "technicalGuide": "",
+      "information": "",
+      "circuit": "NESSUNO",
+      "sourceFlags": {
+        "giovanile": true,
+        "regionale_prom": false,
+        "campionato": true,
         "regionale": false
       },
       "url": "https://www.myfitri.it/calendario"
