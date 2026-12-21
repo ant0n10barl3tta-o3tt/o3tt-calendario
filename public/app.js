@@ -26,7 +26,7 @@ function deadlineDays(e){
 }
 function deadlineLine(e){
  let d=deadlineDays(e), txt=deadlineLabel(e);
- if(d!==null&&d>=0&&d<=15)txt+=' · '+(d===0?'scade oggi':d===1?'scade domani':'tra '+d+' giorni');
+ if(d!==null)txt+=' · '+(d<0?'scaduta':d===0?'scade oggi':d===1?'scade domani':'tra '+d+' giorni');
  return txt;
 }
 let includeUnknown=read('includeUnknownV41',false), includeGuide=read('includeGuideV42',false);
@@ -47,7 +47,7 @@ function matchesFilters(e){
 function drawHistory(){
  const open=historyPanel?.open||false;
  if(!historyPanel){historyPanel=el('details');historyPanel.id='history';$('count').parentNode.insertBefore(historyPanel,$('count'))}
- historyPanel.replaceChildren();historyPanel.open=open;
+ historyPanel.replaceChildren();historyPanel.open=open;historyPanel.hidden=mode==='fav';
  const records=(Array.isArray(data.changeHistory)?data.changeHistory:[]).filter(c=>[c.current,c.previous].some(e=>e?.date?.startsWith(String(year))&&matchesFilters(e))).sort((a,b)=>b.recordedAt.localeCompare(a.recordedAt));
  const grouped=new Map();
  for(const c of records){
@@ -75,21 +75,152 @@ function drawHistory(){
  }
 }
 
+// Personal season plan: reuse the existing favourite IDs, never touch the push setup.
+let searchText='', searchInput, planTools, planInfo, shareArea, shareStatus, searchRow;
+const normalizeSearch=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function matchesSearch(e){
+ const q=normalizeSearch(searchText);if(!q)return true;
+ const hay=normalizeSearch([e.title,e.eventTitle,e.place,e.commune,e.region].filter(Boolean).join(' '));
+ return q.split(/\s+/).every(word=>hay.includes(word));
+}
+function selected(e){return favorites.includes(e.id)}
+function toggleSelected(ids,add){
+ favorites=add?unique([...favorites,...ids]):favorites.filter(id=>!ids.includes(id));
+ store('favorites',favorites);render();
+}
+function groupRaces(events,dateKey=e=>e.date){
+ const grouped=new Map();
+ for(const e of distinct(events)){const k=eventKey(e);if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(e)}
+ return [...grouped].map(([key,races])=>({key,races:races.sort((a,b)=>dateKey(a).localeCompare(dateKey(b))),sortDate:races.map(dateKey).sort()[0]})).sort((a,b)=>a.sortDate.localeCompare(b.sortDate));
+}
+function planRows(){return groupRaces(data.events.filter(e=>e.date?.startsWith(String(year))&&selected(e)))}
+const excluded=e=>e.status==='Annullata'||e.missingFromSource;
+function provisional(e){return e.circuitOnly||e.status!=='Confermata'}
+function eventSpan(races){
+ const dates=unique(races.flatMap(e=>[e.date,e.endDate]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x))).sort();
+ return itDate(dates[0])+(dates.length>1?' – '+itDate(dates.at(-1)):'');
+}
+function placeLabel(races){return unique(races.map(r=>[r.place,r.region].filter(Boolean).join(' · '))).join(' / ')||'Luogo da verificare'}
+function planText(rows,seasonYear){
+ let lines=['O3TT – PROGRAMMA GARE '+seasonYear,'Programma indicativo • verificare sempre myFITri.',''];
+ let last='';
+ for(const {races,sortDate} of rows){
+   const month=sortDate.slice(0,7);
+   if(month!==last){lines.push(new Intl.DateTimeFormat('it',{month:'long',year:'numeric'}).format(new Date(month+'-15T12:00:00')).toUpperCase());last=month}
+   lines.push('• '+eventSpan(races)+' | '+(races[0].eventTitle||races[0].title), '  '+placeLabel(races));
+   lines.push('  '+unique(races.flatMap(r=>values(r,'discipline'))).join(' / ')+' · '+prettyCats(unique(races.flatMap(r=>values(r,'categories')))));
+   const dates=unique(races.map(deadlineLabel));lines.push('  Iscrizioni: '+dates.join(' / '));
+   if(races.some(r=>r.status==='Annullata'))lines.push('  ATTENZIONE: '+(races.every(r=>r.status==='Annullata')?'annullata':'alcune competizioni annullate'));
+   if(races.some(r=>r.missingFromSource))lines.push('  ATTENZIONE: record non presente in myFITri, da verificare');
+   if(races.some(r=>provisional(r)&&!excluded(r)))lines.push('  Stato da verificare sulla fonte ufficiale');
+   lines.push('');
+ }
+ lines.push('Fonte: https://www.myfitri.it/calendario');
+ return lines.join('\n');
+}
+function countdown(date){
+ const n=Math.round((Date.parse(date+'T00:00:00Z')-Date.parse(today()+'T00:00:00Z'))/86400000);
+ return n===0?'Oggi':n===1?'Domani':n>1?'Tra '+n+' giorni':n===-1?'Ieri':(-n)+' giorni fa';
+}
+const icsEscape=s=>String(s??'').replace(/\\/g,'\\\\').replace(/\r\n|\n|\r/g,'\\n').replace(/[;,]/g,'\\$&');
+function icsFold(line){
+ const enc=new TextEncoder();let out=[],row='',len=0;
+ for(const ch of line){let n=enc.encode(ch).length;if(len+n>75){out.push(row);row=' ';len=1}row+=ch;len+=n}
+ out.push(row);return out.join('\r\n');
+}
+const nextISO=d=>new Date(Date.parse(d+'T00:00:00Z')+86400000).toISOString().slice(0,10);
+const compactDate=d=>d.replaceAll('-','');
+function programICS(rows){
+ const stamp=new Date().toISOString().replace(/[-:]|\.\d{3}/g,'');
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//O3TT//Programma gare//IT','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:O3TT Gare'];
+ let n=0;
+ for(const {key,races} of rows){
+   const active=races.filter(r=>!excluded(r));if(!active.length)continue;
+   // One all-day event per actual selected day/range, merging overlapping or contiguous dates.
+   const days=active.map(r=>({start:r.date,end:r.endDate&&/^\d{4}-\d{2}-\d{2}$/.test(r.endDate)&&r.endDate>=r.date?r.endDate:r.date,races:[r]})).sort((a,b)=>a.start.localeCompare(b.start));
+   const ranges=[];
+   for(const d of days){const prev=ranges.at(-1);if(prev&&d.start<=nextISO(prev.end)){if(d.end>prev.end)prev.end=d.end;prev.races.push(...d.races)}else ranges.push({...d})}
+   for(const range of ranges){
+      const rs=range.races, name=rs[0].eventTitle||rs[0].title, tentative=rs.some(provisional);
+      const desc=['Programma O3TT – verificare informazioni e orari su myFITri.',...rs.map(r=>r.title+' | '+prettyCats(values(r,'categories'))+' | Iscrizioni '+deadlineLabel(r)),...(tentative?['Stato da verificare.']:[]),'https://www.myfitri.it/calendario'].join('\n');
+      lines.push('BEGIN:VEVENT','UID:'+encodeURIComponent(key)+'-'+range.start+'@o3tt','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+compactDate(range.start),'DTEND;VALUE=DATE:'+compactDate(nextISO(range.end)),'SUMMARY:'+icsEscape((tentative?'[Da verificare] ':'')+name),'LOCATION:'+icsEscape(placeLabel(rs)),'DESCRIPTION:'+icsEscape(desc),'STATUS:'+(tentative?'TENTATIVE':'CONFIRMED'),'URL:https://www.myfitri.it/calendario','END:VEVENT');n++;
+   }
+ }
+ lines.push('END:VCALENDAR');return {text:lines.map(icsFold).join('\r\n')+'\r\n',count:n};
+}
+function showPlanText(message='Testo pronto: copialo oppure utilizza Condividi.'){
+ shareArea.value=planText(planRows(),year);shareArea.hidden=false;shareArea.focus();shareArea.select();
+ shareStatus.textContent=message;
+}
+async function copyPlan(){
+ const text=planText(planRows(),year);
+ try{await navigator.clipboard.writeText(text);shareStatus.textContent='Programma copiato. Puoi incollarlo in WhatsApp.'}
+ catch{showPlanText()}
+}
+async function sharePlan(){
+ const text=planText(planRows(),year);
+ if(navigator.share){try{await navigator.share({text});shareStatus.textContent='Condivisione completata.';return}catch(e){if(e.name==='AbortError')return}}
+ showPlanText();
+}
+function whatsappPlan(){
+ const text=planText(planRows(),year);
+ const url='https://wa.me/?text='+encodeURIComponent(text);
+ if(url.length>6000){showPlanText('Programma lungo: usa Condividi o Copia testo e incollalo in WhatsApp.');return}
+ window.open(url,'_blank','noopener,noreferrer');
+}
+async function exportProgram(){
+ const result=programICS(planRows());
+ if(!result.count){shareStatus.textContent='Nessuna gara esportabile: le gare annullate o non più presenti vengono escluse.';return}
+ const name='O3TT_Gare_'+year+'.ics';
+ const blob=new Blob([result.text],{type:'text/calendar;charset=utf-8'});
+ if(typeof File==='function'&&navigator.canShare&&navigator.share){
+   const file=new File([blob],name,{type:'text/calendar'});
+   if(navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Programma gare O3TT'});shareStatus.textContent='File calendario condiviso.';return}catch(e){if(e.name==='AbortError')return}}
+ }
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ shareStatus.textContent='File ICS scaricato. Aprilo/importalo nel calendario del dispositivo.';
+}
+function initPlanning(){
+ const main=document.querySelector('main');
+ $('fav').textContent='Le mie gare';
+ searchRow=el('div');searchRow.className='row o3-search';
+ $('filters').parentNode.parentNode.insertBefore(searchRow,$('filters').parentNode);
+ const label=el('label',null,searchRow);el('span','Cerca',label);
+ searchInput=el('input',null,label);searchInput.type='search';searchInput.placeholder='Gara o località';searchInput.setAttribute('aria-label','Cerca gara o località');searchInput.oninput=()=>{searchText=searchInput.value;render()};
+ const reset=el('button','Cancella ricerca',searchRow);reset.onclick=()=>{searchText='';searchInput.value='';render()};
+ planTools=el('section');planTools.className='o3-plan';main.insertBefore(planTools,$('count'));
+ el('h2','Programma gare O3TT',planTools);planInfo=el('p',null,planTools);
+ const actions=el('div',null,planTools);actions.className='row';
+ for(const [text,fn] of [['Esporta calendario (.ics)',exportProgram],['Condividi',sharePlan],['WhatsApp',whatsappPlan],['Copia testo',copyPlan]]){
+   const b=el('button',text,actions);b.onclick=fn;b.dataset.planAction='1';
+ }
+ shareStatus=el('p',null,planTools);shareStatus.setAttribute('role','status');
+ shareArea=el('textarea',null,planTools);shareArea.readOnly=true;shareArea.hidden=true;shareArea.rows=10;shareArea.setAttribute('aria-label','Testo del programma gare');
+}
+function renderPlanTools(){
+ const rows=planRows(),n=rows.length;
+ $('fav').textContent='Le mie gare'+(n?' ('+n+')':'');
+ planTools.hidden=mode!=='fav';shareArea.hidden=true;shareStatus.textContent='';
+ if(mode==='fav'){
+   const omitted=rows.flatMap(r=>r.races).filter(excluded).length;
+   planInfo.textContent=n+' '+(n===1?'manifestazione salvata':'manifestazioni salvate')+' per '+year+'. Il programma comprende tutta la stagione, indipendentemente da filtri e ricerca. '+(omitted?'Le '+omitted+' competizioni annullate o non più presenti saranno escluse dal file ICS. ':'')+'L’esportazione è una copia, non si aggiorna automaticamente nel Calendario esterno.';
+   for(const b of planTools.querySelectorAll('[data-plan-action]'))b.disabled=!n;
+ }
+}
 function render(){
  let list=$('list');list.replaceChildren();
- let events=distinct(data.events).filter(e=>e.date?.startsWith(String(year))&&(!future||e.date>=today())&&matchesFilters(e)&&(mode!=='fav'||favorites.includes(e.id))&&(mode!=='due'||e.deadline&&deadlineDays(e)>=0&&e.status!=='Annullata'&&!e.missingFromSource));
- let grouped=new Map();
- for(const e of events){let k=eventKey(e);if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(e)}
- let dateKey=e=>mode==='due'?e.deadline:e.date;
- let rows=[...grouped].map(([key,races])=>({key,races:races.sort((a,b)=>dateKey(a).localeCompare(dateKey(b))),sortDate:races.map(dateKey).sort()[0]})).sort((a,b)=>a.sortDate.localeCompare(b.sortDate));
+ const all=distinct(data.events).filter(e=>e.date?.startsWith(String(year)));
+ const events=all.filter(e=>matchesSearch(e)&&(mode==='fav'?selected(e):(!future||e.date>=today())&&matchesFilters(e)&&(mode!=='due'||e.deadline&&deadlineDays(e)>=0&&e.status!=='Annullata'&&!e.missingFromSource)));
+ const rows=groupRaces(events,e=>mode==='due'?e.deadline:e.date);
+ renderPlanTools();
  $('count').textContent=rows.length+(rows.length===1?' manifestazione visualizzata':' manifestazioni visualizzate');
- if(!rows.length)el('p',data.events.length?'Nessuna manifestazione corrisponde ai filtri.':'Nessun dato ufficiale acquisito. Consulta la fonte o importa il calendario.',list);
+ if(!rows.length)el('p',mode==='fav'?'Nessuna gara nel programma con questa ricerca. Aggiungi le gare dalla vista Calendario.':data.events.length?'Nessuna manifestazione corrisponde ai filtri o alla ricerca.':'Nessun dato ufficiale acquisito. Consulta la fonte o importa il calendario.',list);
  let last='';
  for(const {key,races,sortDate} of rows){
   let month=sortDate.slice(0,7);if(month!==last){el('h2',new Intl.DateTimeFormat('it',{month:'long',year:'numeric'}).format(new Date(month+'-15T12:00:00')),list);last=month}
   let a=el('article',null,list), e=races[0];
   const dates=unique(races.flatMap(r=>[r.date,r.endDate])).sort();
-  el('small',itDate(dates[0])+(dates.length>1?' – '+itDate(dates.at(-1)):''),a);
+  el('small',itDate(dates[0])+(dates.length>1?' – '+itDate(dates.at(-1)):'')+' · '+countdown(dates[0]),a);
   el('h3',e.eventTitle||e.title,a);el('div',unique(races.map(r=>[r.place,r.region].filter(Boolean).join(' · '))).join(' / ')||'Luogo da verificare',a);
   el('p',unique(races.flatMap(r=>[...values(r,'discipline'),...values(r,'types')])).join(' · '),a);
   let cats=unique(races.flatMap(r=>values(r,'categories')));
@@ -101,7 +232,7 @@ function render(){
   if(races.some(r=>r.missingFromSource))el('p','Uno o più record non presenti nell’ultima acquisizione: verificare.',a).className='warn';
   if(races.some(r=>r.status==='Annullata'))el('p',races.every(r=>r.status==='Annullata')?'MANIFESTAZIONE ANNULLATA':'Una competizione risulta annullata: verifica il dettaglio.',a).className='warn';
   let row=el('div',null,a);row.className='row';
-  let ids=races.map(r=>r.id), allFav=ids.every(id=>favorites.includes(id));let fav=el('button',allFav?'★ Preferita':'☆ Preferita',row);fav.onclick=()=>{favorites=allFav?favorites.filter(id=>!ids.includes(id)):unique([...favorites,...ids]);store('favorites',favorites);render()};
+  let ids=races.map(r=>r.id), allFav=ids.every(id=>favorites.includes(id));let fav=el('button',allFav?'✓ Nel programma – Rimuovi':'＋ Aggiungi al programma',row);fav.className=allFav?'selected-plan':'';fav.onclick=()=>toggleSelected(ids,!allFav);
   linkTo(row,'Fonte FITri','https://www.myfitri.it/calendario');
   for(const url of unique(races.map(r=>r.technicalGuide)))linkTo(row,'Guida tecnica',url);
   for(const url of unique(races.map(r=>r.circuitSource)))linkTo(row,'Regolamento circuito',url);
@@ -109,6 +240,7 @@ function render(){
   for(const r of races){
     let box=el('div',null,det);box.className='competition';el('strong',r.title,box);el('div',itDate(r.date)+' · '+prettyCats(values(r,'categories')),box);el('small','Iscrizioni: '+deadlineLine(r)+' · '+(r.status||'Da verificare'),box);
     if(!r.circuitOnly)el('small',' · ID gara '+r.id,box);
+    const choose=el('button',selected(r)?'✓ Nel programma – Rimuovi prova':'＋ Aggiungi prova',box);choose.onclick=()=>toggleSelected([r.id],!selected(r));
     if(r.deadline&&r.status!=='Annullata'&&!r.missingFromSource&&deadlineDays(r)>=0){let rb=el('button','Promemoria calendario',box);rb.onclick=()=>ics(r)}
   }
  }
@@ -117,7 +249,7 @@ function render(){
  $('status').textContent='Ultima acquisizione valida: '+(data.updatedAt?new Date(data.updatedAt).toLocaleString('it-IT',{timeZone:'Europe/Rome'}):'mai')+(data.partial?' · dati parziali':'')+(age>36?' · ATTENZIONE: dati non aggiornati da oltre 36 ore':'');
 }
 function ics(e){let esc=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),d=e.deadline.slice(0,10).replaceAll('-',''),s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//O3TT//Gare//IT','BEGIN:VEVENT','UID:'+esc(e.id)+'-deadline@o3tt','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),'DTSTART;VALUE=DATE:'+d,'SUMMARY:'+esc('Scadenza iscrizioni: '+e.title),'DESCRIPTION:'+esc('Verificare orario sulla fonte FITri '+(e.url||''))];for(let n of [15,7,3,1])s.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Scadenza iscrizioni','TRIGGER:-P'+n+'D','END:VALARM');s.push('END:VEVENT','END:VCALENDAR');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s.join('\r\n')+'\r\n'],{type:'text/calendar'}));a.download='scadenza.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function validate(d){if(!Array.isArray(d.events)||!d.events.every(e=>typeof e.id==='string'&&typeof e.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)))throw Error('Formato non valido');return d}async function refresh(){try{let r=await fetch('calendar.json',{cache:'no-store'});if(!r.ok)throw Error();let d=validate(await r.json());if(d.updatedAt&&(!data.updatedAt||Date.parse(d.updatedAt)>=Date.parse(data.updatedAt))){data=d;store('dataset',data)}render()}catch{render();$('status').append(' · aggiornamento non riuscito; dati locali conservati')}}function profileList(){let p=$('profiles');p.replaceChildren();el('option','Profili salvati',p).value='';for(let k of Object.keys(profiles))el('option',k,p).value=k}for(let y=season-2;y<=season+2;y++)el('option',y,$('year')).value=y;$('year').value=year;$('year').onchange=()=>{year=Number($('year').value);store('yearV4',year);render()};$('clear').onclick=()=>{filters={};store('filters',filters);drawFilters();render()};$('save').onclick=()=>{let n=$('profileName').value.trim();if(n){profiles[n]=JSON.parse(JSON.stringify(filters));store('profiles',profiles);profileList()}};$('profiles').onchange=()=>{if($('profiles').value){filters=JSON.parse(JSON.stringify(profiles[$('profiles').value]));store('filters',filters);drawFilters();render()}};$('delete').onclick=()=>{delete profiles[$('profiles').value];store('profiles',profiles);profileList()};for(let k of ['all','due','fav'])$(k).onclick=()=>{mode=k;for(let j of ['all','due','fav'])$(j).classList.toggle('active',j===k);render()};$('refresh').onclick=refresh;$('import').onchange=async e=>{try{data=validate(JSON.parse(await e.target.files[0].text()));store('dataset',data);render()}catch{alert('File non valido')}};document.querySelector('main > details').open=false;el('small','Versione 4.3',document.querySelector('main'));let fl=el('label',null,$('year').parentNode.parentNode),fc=el('input',null,fl);fc.type='checkbox';fc.checked=future;fl.append(document.createTextNode('Solo gare future'));fc.onchange=()=>{future=fc.checked;store('futureV4',future);render()};let ul=el('label',null,$('filters').parentNode),uc=el('input',null,ul);uc.type='checkbox';uc.checked=includeUnknown;ul.append(document.createTextNode('Includi categorie da verificare'));uc.onchange=()=>{includeUnknown=uc.checked;store('includeUnknownV41',includeUnknown);render()};let gl=el('label',null,$('filters').parentNode),gc=el('input',null,gl);gc.type='checkbox';gc.checked=includeGuide;gl.append(document.createTextNode('Includi categorie indicate solo nella guida tecnica'));gc.onchange=()=>{includeGuide=gc.checked;store('includeGuideV42',includeGuide);render()};const css=el('style',null,document.head);css.textContent='article .competition{border-top:1px solid #444;margin-top:12px;padding-top:12px} .competition button{display:block;margin-top:8px} article h3{overflow-wrap:anywhere} article .row{align-items:center} @media(max-width:500px){main{padding:12px}h1{font-size:21px}article{padding:12px}fieldset{min-width:0}button{min-height:44px}}';drawFilters();profileList();render();refresh();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});initPushPanel();
+function validate(d){if(!Array.isArray(d.events)||!d.events.every(e=>typeof e.id==='string'&&typeof e.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)))throw Error('Formato non valido');return d}async function refresh(){try{let r=await fetch('calendar.json',{cache:'no-store'});if(!r.ok)throw Error();let d=validate(await r.json());if(d.updatedAt&&(!data.updatedAt||Date.parse(d.updatedAt)>=Date.parse(data.updatedAt))){data=d;store('dataset',data)}render()}catch{render();$('status').append(' · aggiornamento non riuscito; dati locali conservati')}}function profileList(){let p=$('profiles');p.replaceChildren();el('option','Profili salvati',p).value='';for(let k of Object.keys(profiles))el('option',k,p).value=k}for(let y=season-2;y<=season+2;y++)el('option',y,$('year')).value=y;$('year').value=year;$('year').onchange=()=>{year=Number($('year').value);store('yearV4',year);render()};$('clear').onclick=()=>{filters={};searchText='';if(searchInput)searchInput.value='';store('filters',filters);drawFilters();render()};$('save').onclick=()=>{let n=$('profileName').value.trim();if(n){profiles[n]=JSON.parse(JSON.stringify(filters));store('profiles',profiles);profileList()}};$('profiles').onchange=()=>{if($('profiles').value){filters=JSON.parse(JSON.stringify(profiles[$('profiles').value]));store('filters',filters);drawFilters();render()}};$('delete').onclick=()=>{delete profiles[$('profiles').value];store('profiles',profiles);profileList()};for(let k of ['all','due','fav'])$(k).onclick=()=>{mode=k;for(let j of ['all','due','fav'])$(j).classList.toggle('active',j===k);render()};$('refresh').onclick=refresh;$('import').onchange=async e=>{try{data=validate(JSON.parse(await e.target.files[0].text()));store('dataset',data);render()}catch{alert('File non valido')}};document.querySelector('main > details').open=false;el('small','Versione 4.4',document.querySelector('main'));let fl=el('label',null,$('year').parentNode.parentNode),fc=el('input',null,fl);fc.type='checkbox';fc.checked=future;fl.append(document.createTextNode('Solo gare future'));fc.onchange=()=>{future=fc.checked;store('futureV4',future);render()};let ul=el('label',null,$('filters').parentNode),uc=el('input',null,ul);uc.type='checkbox';uc.checked=includeUnknown;ul.append(document.createTextNode('Includi categorie da verificare'));uc.onchange=()=>{includeUnknown=uc.checked;store('includeUnknownV41',includeUnknown);render()};let gl=el('label',null,$('filters').parentNode),gc=el('input',null,gl);gc.type='checkbox';gc.checked=includeGuide;gl.append(document.createTextNode('Includi categorie indicate solo nella guida tecnica'));gc.onchange=()=>{includeGuide=gc.checked;store('includeGuideV42',includeGuide);render()};const css=el('style',null,document.head);css.textContent='article .competition{border-top:1px solid #444;margin-top:12px;padding-top:12px} .competition button{display:block;margin-top:8px} article h3{overflow-wrap:anywhere} article .row{align-items:center} .o3-search{margin:12px 0}.o3-search label{flex:1;min-width:180px}.o3-search input{flex:1;min-width:0;width:100%}.o3-plan{background:#222;border:1px solid #444;border-radius:8px;padding:12px;margin:12px 0}.o3-plan h2{margin:0 0 8px}.o3-plan p{margin:8px 0}.o3-plan textarea{width:100%;margin-top:8px;background:#141414;color:#eee;border:1px solid #555;padding:8px;font:inherit}.selected-plan{border-color:#fbd400;color:#fbd400}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}@media(max-width:500px){main{padding:12px}h1{font-size:21px}article{padding:12px}fieldset{min-width:0}button{min-height:44px}}';initPlanning();drawFilters();profileList();render();refresh();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});initPushPanel();
 
 // Personal single-device notifications: public site never receives or stores secrets.
 async function initPushPanel(){
