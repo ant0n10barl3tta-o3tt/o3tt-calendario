@@ -1,5 +1,27 @@
 {
   "version": 1,
-  "seasons": {},
-  "revisions": {}
+  "seasons": {
+    "2027": {
+      "ids": [
+        "12113",
+        "12152",
+        "12153",
+        "12203",
+        "12206"
+      ],
+      "updatedAt": "2026-12-21T13:26:51.551Z"
+    }
+  },
+  "revisions": {
+    "event%3A4199-1@o3tt-calendario": {
+      "hash": "d9459359fc462ce6fadd43d3b0991fbe07d9135d3b85d15b90fa062a0fec2769",
+      "sequence": 0,
+      "modified": "2026-12-21T13:26:51.551Z"
+    },
+    "event%3A4221-1@o3tt-calendario": {
+      "hash": "5f66bc67ba82e88f9a4aa2d0ec0469bfef9037f25533965fdebfb1200b451e55",
+      "sequence": 0,
+      "modified": "2026-12-21T13:26:51.551Z"
+    }
+  }
 }
