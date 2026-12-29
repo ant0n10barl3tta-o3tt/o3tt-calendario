@@ -1,5 +1,870 @@
 {
-  "changes": [],
+  "changes": [
+    {
+      "id": "12152",
+      "title": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON JUNIOR",
+      "date": "2027-01-16",
+      "current": {
+        "id": "12152",
+        "eventId": "4221",
+        "title": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON JUNIOR",
+        "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+        "date": "2027-01-16",
+        "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+        "region": "Valle d’Aosta",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "JU"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-01-12",
+        "deadlineOriginal": "12/01/2027 23:30",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801159201&sig=bc6030d65d2d1a46107df8b08e5d6ea2e391e44137b226aa94ba2cb9a110a47d"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12152",
+        "eventId": "4221",
+        "title": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON JUNIOR",
+        "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+        "date": "2027-01-16",
+        "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+        "region": "Valle d’Aosta",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "JU"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-01-12",
+        "deadlineOriginal": "12/01/2027 23:30",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801072802&sig=a71b2dc7b6f83ac9e887d5fbefd73320739e7edba27d0b7b2e22897c5e5bf347"
+      }
+    },
+    {
+      "id": "12153",
+      "title": "GRANPARADISO SUZUKI WINTER TRIATHLON GIOVANISSIMI",
+      "date": "2027-01-16",
+      "current": {
+        "id": "12153",
+        "eventId": "4221",
+        "title": "GRANPARADISO SUZUKI WINTER TRIATHLON GIOVANISSIMI",
+        "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+        "date": "2027-01-16",
+        "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+        "region": "Valle d’Aosta",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-01-12",
+        "deadlineOriginal": "12/01/2027 23:30",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801159201&sig=bc6030d65d2d1a46107df8b08e5d6ea2e391e44137b226aa94ba2cb9a110a47d"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12153",
+        "eventId": "4221",
+        "title": "GRANPARADISO SUZUKI WINTER TRIATHLON GIOVANISSIMI",
+        "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+        "date": "2027-01-16",
+        "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+        "region": "Valle d’Aosta",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-01-12",
+        "deadlineOriginal": "12/01/2027 23:30",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801072802&sig=a71b2dc7b6f83ac9e887d5fbefd73320739e7edba27d0b7b2e22897c5e5bf347"
+      }
+    },
+    {
+      "id": "12203",
+      "title": "CAMPIONATO ITALIANO WINTER TRIATHLON YOUTH A",
+      "date": "2027-01-17",
+      "current": {
+        "id": "12203",
+        "eventId": "4221",
+        "title": "CAMPIONATO ITALIANO WINTER TRIATHLON YOUTH A",
+        "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+        "date": "2027-01-17",
+        "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+        "region": "Valle d’Aosta",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "YA"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": null,
+        "deadlineOriginal": null,
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801159201&sig=bc6030d65d2d1a46107df8b08e5d6ea2e391e44137b226aa94ba2cb9a110a47d"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12203",
+        "eventId": "4221",
+        "title": "CAMPIONATO ITALIANO WINTER TRIATHLON YOUTH A",
+        "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+        "date": "2027-01-17",
+        "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+        "region": "Valle d’Aosta",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "YA"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": null,
+        "deadlineOriginal": null,
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801072802&sig=a71b2dc7b6f83ac9e887d5fbefd73320739e7edba27d0b7b2e22897c5e5bf347"
+      }
+    },
+    {
+      "id": "12206",
+      "title": "CAMPIONATI ITALIANI GIOVANI WINTER TRIATHLON YOUTH B",
+      "date": "2027-01-17",
+      "current": {
+        "id": "12206",
+        "eventId": "4221",
+        "title": "CAMPIONATI ITALIANI GIOVANI WINTER TRIATHLON YOUTH B",
+        "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+        "date": "2027-01-17",
+        "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+        "region": "Valle d’Aosta",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "YB"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": null,
+        "deadlineOriginal": null,
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801159201&sig=bc6030d65d2d1a46107df8b08e5d6ea2e391e44137b226aa94ba2cb9a110a47d"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12206",
+        "eventId": "4221",
+        "title": "CAMPIONATI ITALIANI GIOVANI WINTER TRIATHLON YOUTH B",
+        "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+        "date": "2027-01-17",
+        "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+        "region": "Valle d’Aosta",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "YB"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": null,
+        "deadlineOriginal": null,
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801072802&sig=a71b2dc7b6f83ac9e887d5fbefd73320739e7edba27d0b7b2e22897c5e5bf347"
+      }
+    },
+    {
+      "id": "12113",
+      "title": "WINTER TRIATHLON GIOVANILE",
+      "date": "2027-02-14",
+      "current": {
+        "id": "12113",
+        "eventId": "4199",
+        "title": "WINTER TRIATHLON GIOVANILE",
+        "eventTitle": "6° WINTER TRIATHLON PREDAZZO - CAMPIONATI ITALIANI A SQUADRE",
+        "date": "2027-02-14",
+        "place": "Predazzo - Trento - pista da fondo",
+        "region": "Trentino-Alto Adige",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-02-10",
+        "deadlineOriginal": "10/02/2027 23:30",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": true,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008651EB.pdf&exp=1801159201&sig=6a651104e51015e2ed64fb0a6312457b012c0c7bf5ca6ee14cbe2ce6e068422b"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12113",
+        "eventId": "4199",
+        "title": "WINTER TRIATHLON GIOVANILE",
+        "eventTitle": "6° WINTER TRIATHLON PREDAZZO - CAMPIONATI ITALIANI A SQUADRE",
+        "date": "2027-02-14",
+        "place": "Predazzo - Trento - pista da fondo",
+        "region": "Trentino-Alto Adige",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-02-10",
+        "deadlineOriginal": "10/02/2027 23:30",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": true,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008651EB.pdf&exp=1801072802&sig=5664d3c3c2f4de74ee4fa6f7eda3667146e52b210a7d327b0d88491c63c8934a"
+      }
+    },
+    {
+      "id": "12175",
+      "title": "2° Winter Triathlon Monte Bondone Youth A",
+      "date": "2027-02-21",
+      "current": {
+        "id": "12175",
+        "eventId": "4237",
+        "title": "2° Winter Triathlon Monte Bondone Youth A",
+        "eventTitle": "2° Winter Triathlon Monte Bondone- CAMPIONATI ITALIANI WINTER TRIATHLON ASSOLUTO INDIVIDUALE E DI CATEGORIA",
+        "date": "2027-02-21",
+        "place": "Trento - Monte Bondone Località alle Viote",
+        "region": "Trentino-Alto Adige",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "YA"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-02-15",
+        "deadlineOriginal": "15/02/2027 23:59",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008801EB.pdf&exp=1801159201&sig=1ac5c259a4659ca553bf3d69b469955013530c3e2a1b0068f923ecc802fe8783"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12175",
+        "eventId": "4237",
+        "title": "2° Winter Triathlon Monte Bondone Youth A",
+        "eventTitle": "2° Winter Triathlon Monte Bondone- CAMPIONATI ITALIANI WINTER TRIATHLON ASSOLUTO INDIVIDUALE E DI CATEGORIA",
+        "date": "2027-02-21",
+        "place": "Trento - Monte Bondone Località alle Viote",
+        "region": "Trentino-Alto Adige",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "YA"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-02-15",
+        "deadlineOriginal": "15/02/2027 23:59",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008801EB.pdf&exp=1801072802&sig=f554ef6567012a956d5f8498da40ba97530efaf2bf3197bde149172164804cc7"
+      }
+    },
+    {
+      "id": "12211",
+      "title": "2° Winter Triathlon Monte Bondone KIDS",
+      "date": "2027-02-21",
+      "current": {
+        "id": "12211",
+        "eventId": "4237",
+        "title": "2° Winter Triathlon Monte Bondone KIDS",
+        "eventTitle": "2° Winter Triathlon Monte Bondone- CAMPIONATI ITALIANI WINTER TRIATHLON ASSOLUTO INDIVIDUALE E DI CATEGORIA",
+        "date": "2027-02-21",
+        "place": "Trento - Monte Bondone Località alle Viote",
+        "region": "Trentino-Alto Adige",
+        "discipline": [
+          "Triathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-02-15",
+        "deadlineOriginal": "15/02/2027 00:00",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008801EB.pdf&exp=1801159201&sig=1ac5c259a4659ca553bf3d69b469955013530c3e2a1b0068f923ecc802fe8783"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12211",
+        "eventId": "4237",
+        "title": "2° Winter Triathlon Monte Bondone KIDS",
+        "eventTitle": "2° Winter Triathlon Monte Bondone- CAMPIONATI ITALIANI WINTER TRIATHLON ASSOLUTO INDIVIDUALE E DI CATEGORIA",
+        "date": "2027-02-21",
+        "place": "Trento - Monte Bondone Località alle Viote",
+        "region": "Trentino-Alto Adige",
+        "discipline": [
+          "Triathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-02-15",
+        "deadlineOriginal": "15/02/2027 00:00",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008801EB.pdf&exp=1801072802&sig=f554ef6567012a956d5f8498da40ba97530efaf2bf3197bde149172164804cc7"
+      }
+    },
+    {
+      "id": "12033",
+      "title": "CAMPIONATO ITALIANO DUATHLON - MIXED RELAY",
+      "date": "2027-04-18",
+      "current": {
+        "id": "12033",
+        "eventId": "4172",
+        "title": "CAMPIONATO ITALIANO DUATHLON - MIXED RELAY",
+        "eventTitle": "CAMPIONATO ITALIANO DUATHLON SPRINT ASSOLUTO / AGE GROUP / PARADUATHLON / COPPA CRONO",
+        "date": "2027-04-18",
+        "place": "Imola - Bologna - AUTODROMO INTERNAZIONALE ENZO E DINO FERRARI",
+        "region": "Emilia-Romagna",
+        "discipline": [
+          "Duathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Mixed relay"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-04-07",
+        "deadlineOriginal": "07/04/2027 23:59",
+        "sourceFlags": {
+          "giovanile": false,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008550EB.pdf&exp=1801159201&sig=d9c373fb8500df0c6da8b694113d0f983180600cd332b213e23319dc06a7e9e2"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12033",
+        "eventId": "4172",
+        "title": "CAMPIONATO ITALIANO DUATHLON - MIXED RELAY",
+        "eventTitle": "CAMPIONATO ITALIANO DUATHLON SPRINT ASSOLUTO / AGE GROUP / PARADUATHLON / COPPA CRONO",
+        "date": "2027-04-18",
+        "place": "Imola - Bologna - AUTODROMO INTERNAZIONALE ENZO E DINO FERRARI",
+        "region": "Emilia-Romagna",
+        "discipline": [
+          "Duathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Mixed relay"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-04-07",
+        "deadlineOriginal": "07/04/2027 23:59",
+        "sourceFlags": {
+          "giovanile": false,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008550EB.pdf&exp=1801072802&sig=e5e60b65e00652ea2e766a7e308fcfac9e321208d34cc7470269b8a2c9178947"
+      }
+    },
+    {
+      "id": "12132",
+      "title": "DUATHLON KIDS CHALLENGE CESENATICO",
+      "date": "2027-05-15",
+      "current": {
+        "id": "12132",
+        "eventId": "4210",
+        "title": "DUATHLON KIDS CHALLENGE CESENATICO",
+        "eventTitle": "CHALLENGE CESENATICO 100",
+        "date": "2027-05-15",
+        "place": "Cesenatico - Forlì - CESENATICO c/o Colonia AGIP Viale Carducci 181",
+        "region": "Emilia-Romagna",
+        "discipline": [
+          "Duathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-05-04",
+        "deadlineOriginal": "04/05/2027 23:59",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008696EB.pdf&exp=1801159201&sig=a7bdcfcc505ddb4b8341f1626b4de1f17cf29b1f1fd4a6b19a6a5aef69752cfc"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12132",
+        "eventId": "4210",
+        "title": "DUATHLON KIDS CHALLENGE CESENATICO",
+        "eventTitle": "CHALLENGE CESENATICO 100",
+        "date": "2027-05-15",
+        "place": "Cesenatico - Forlì - CESENATICO c/o Colonia AGIP Viale Carducci 181",
+        "region": "Emilia-Romagna",
+        "discipline": [
+          "Duathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-05-04",
+        "deadlineOriginal": "04/05/2027 23:59",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008696EB.pdf&exp=1801072802&sig=5485ee4398240f1873c9dc1b329c6206e432fa7d315787a411760cf68fe3e608"
+      }
+    },
+    {
+      "id": "12133",
+      "title": "DUATHLON JUNIOR CHALLENGE CESENATICO",
+      "date": "2027-05-15",
+      "current": {
+        "id": "12133",
+        "eventId": "4210",
+        "title": "DUATHLON JUNIOR CHALLENGE CESENATICO",
+        "eventTitle": "CHALLENGE CESENATICO 100",
+        "date": "2027-05-15",
+        "place": "Cesenatico - Forlì - CESENATICO c/o Colonia AGIP Viale Carducci 181",
+        "region": "Emilia-Romagna",
+        "discipline": [
+          "Duathlon"
+        ],
+        "categories": [
+          "JU"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-05-10",
+        "deadlineOriginal": "10/05/2027 23:59",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008696EB.pdf&exp=1801159201&sig=a7bdcfcc505ddb4b8341f1626b4de1f17cf29b1f1fd4a6b19a6a5aef69752cfc"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12133",
+        "eventId": "4210",
+        "title": "DUATHLON JUNIOR CHALLENGE CESENATICO",
+        "eventTitle": "CHALLENGE CESENATICO 100",
+        "date": "2027-05-15",
+        "place": "Cesenatico - Forlì - CESENATICO c/o Colonia AGIP Viale Carducci 181",
+        "region": "Emilia-Romagna",
+        "discipline": [
+          "Duathlon"
+        ],
+        "categories": [
+          "JU"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-05-10",
+        "deadlineOriginal": "10/05/2027 23:59",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008696EB.pdf&exp=1801072802&sig=5485ee4398240f1873c9dc1b329c6206e432fa7d315787a411760cf68fe3e608"
+      }
+    },
+    {
+      "id": "12086",
+      "title": "AQUATHLON DEL CASTELLO",
+      "date": "2027-05-30",
+      "current": {
+        "id": "12086",
+        "eventId": "4187",
+        "title": "AQUATHLON DEL CASTELLO",
+        "eventTitle": "AQUATHLON DEL CASTELLO",
+        "date": "2027-05-30",
+        "place": "Santa Marinella - Roma - Santa Severa   - Pyrgi Sporting Club",
+        "region": "Lazio",
+        "discipline": [
+          "Aquathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-05-26",
+        "deadlineOriginal": "26/05/2027 23:00",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008605EB.pdf&exp=1801159201&sig=fed8af929c682471c0948bc9cda3ebfd75cefacb5cf5187e6dfe1767e3ce3ed7"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12086",
+        "eventId": "4187",
+        "title": "AQUATHLON DEL CASTELLO",
+        "eventTitle": "AQUATHLON DEL CASTELLO",
+        "date": "2027-05-30",
+        "place": "Santa Marinella - Roma - Santa Severa   - Pyrgi Sporting Club",
+        "region": "Lazio",
+        "discipline": [
+          "Aquathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-05-26",
+        "deadlineOriginal": "26/05/2027 23:00",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008605EB.pdf&exp=1801072802&sig=d6c99814ad714c425a4a12550c6d84014b43c1a2abeb1f49e44e78908ecb358b"
+      }
+    },
+    {
+      "id": "12083",
+      "title": "CAMPIONATI ITALIANI INDIVIDUALI DI TRIATHLON OLIMPICO ASSOLUTI ELITE e UNDER 23",
+      "date": "2027-06-12",
+      "current": {
+        "id": "12083",
+        "eventId": "4188",
+        "title": "CAMPIONATI ITALIANI INDIVIDUALI DI TRIATHLON OLIMPICO ASSOLUTI ELITE e UNDER 23",
+        "eventTitle": "CAMPIONATI ITALIANI INDIVIDUALI ASSOLUTI TRIATHLON OLIMPICO ELITE, UNDER 23 ED AGE GROUP NO DRAFT",
+        "date": "2027-06-12",
+        "place": "Alba Adriatica - Teramo - Alba Adriatica - Viale Marconi",
+        "region": "Abruzzo",
+        "discipline": [
+          "Triathlon"
+        ],
+        "categories": [
+          "U23"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Individuale"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-06-02",
+        "deadlineOriginal": "02/06/2027 23:59",
+        "sourceFlags": {
+          "giovanile": false,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008609EB.pdf&exp=1801159201&sig=f9dbba1a6924e965d2c500e68e918de9c21784d96d77d9ae374f366e77474d64"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12083",
+        "eventId": "4188",
+        "title": "CAMPIONATI ITALIANI INDIVIDUALI DI TRIATHLON OLIMPICO ASSOLUTI ELITE e UNDER 23",
+        "eventTitle": "CAMPIONATI ITALIANI INDIVIDUALI ASSOLUTI TRIATHLON OLIMPICO ELITE, UNDER 23 ED AGE GROUP NO DRAFT",
+        "date": "2027-06-12",
+        "place": "Alba Adriatica - Teramo - Alba Adriatica - Viale Marconi",
+        "region": "Abruzzo",
+        "discipline": [
+          "Triathlon"
+        ],
+        "categories": [
+          "U23"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Individuale"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-06-02",
+        "deadlineOriginal": "02/06/2027 23:59",
+        "sourceFlags": {
+          "giovanile": false,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008609EB.pdf&exp=1801072802&sig=d8cbfe316dc1e1bd0b384859799a7738cc73384a03ab6b7ca019b570681713a4"
+      }
+    }
+  ],
   "changeHistory": [
     {
       "id": "12152",
@@ -8590,9 +9455,885 @@
         "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008609EB.pdf&exp=1800986402&sig=54e07e252683a296b5fe26af33dc86d88973928886dba19e51a2573267dfd4b8"
       },
       "recordedAt": "2026-12-28T23:34:45.700Z"
+    },
+    {
+      "id": "12152",
+      "title": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON JUNIOR",
+      "date": "2027-01-16",
+      "current": {
+        "id": "12152",
+        "eventId": "4221",
+        "title": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON JUNIOR",
+        "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+        "date": "2027-01-16",
+        "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+        "region": "Valle d’Aosta",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "JU"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-01-12",
+        "deadlineOriginal": "12/01/2027 23:30",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801159201&sig=bc6030d65d2d1a46107df8b08e5d6ea2e391e44137b226aa94ba2cb9a110a47d"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12152",
+        "eventId": "4221",
+        "title": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON JUNIOR",
+        "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+        "date": "2027-01-16",
+        "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+        "region": "Valle d’Aosta",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "JU"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-01-12",
+        "deadlineOriginal": "12/01/2027 23:30",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801072802&sig=a71b2dc7b6f83ac9e887d5fbefd73320739e7edba27d0b7b2e22897c5e5bf347"
+      },
+      "recordedAt": "2026-12-29T23:29:29.064Z"
+    },
+    {
+      "id": "12153",
+      "title": "GRANPARADISO SUZUKI WINTER TRIATHLON GIOVANISSIMI",
+      "date": "2027-01-16",
+      "current": {
+        "id": "12153",
+        "eventId": "4221",
+        "title": "GRANPARADISO SUZUKI WINTER TRIATHLON GIOVANISSIMI",
+        "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+        "date": "2027-01-16",
+        "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+        "region": "Valle d’Aosta",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-01-12",
+        "deadlineOriginal": "12/01/2027 23:30",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801159201&sig=bc6030d65d2d1a46107df8b08e5d6ea2e391e44137b226aa94ba2cb9a110a47d"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12153",
+        "eventId": "4221",
+        "title": "GRANPARADISO SUZUKI WINTER TRIATHLON GIOVANISSIMI",
+        "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+        "date": "2027-01-16",
+        "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+        "region": "Valle d’Aosta",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-01-12",
+        "deadlineOriginal": "12/01/2027 23:30",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801072802&sig=a71b2dc7b6f83ac9e887d5fbefd73320739e7edba27d0b7b2e22897c5e5bf347"
+      },
+      "recordedAt": "2026-12-29T23:29:29.064Z"
+    },
+    {
+      "id": "12203",
+      "title": "CAMPIONATO ITALIANO WINTER TRIATHLON YOUTH A",
+      "date": "2027-01-17",
+      "current": {
+        "id": "12203",
+        "eventId": "4221",
+        "title": "CAMPIONATO ITALIANO WINTER TRIATHLON YOUTH A",
+        "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+        "date": "2027-01-17",
+        "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+        "region": "Valle d’Aosta",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "YA"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": null,
+        "deadlineOriginal": null,
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801159201&sig=bc6030d65d2d1a46107df8b08e5d6ea2e391e44137b226aa94ba2cb9a110a47d"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12203",
+        "eventId": "4221",
+        "title": "CAMPIONATO ITALIANO WINTER TRIATHLON YOUTH A",
+        "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+        "date": "2027-01-17",
+        "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+        "region": "Valle d’Aosta",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "YA"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": null,
+        "deadlineOriginal": null,
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801072802&sig=a71b2dc7b6f83ac9e887d5fbefd73320739e7edba27d0b7b2e22897c5e5bf347"
+      },
+      "recordedAt": "2026-12-29T23:29:29.064Z"
+    },
+    {
+      "id": "12206",
+      "title": "CAMPIONATI ITALIANI GIOVANI WINTER TRIATHLON YOUTH B",
+      "date": "2027-01-17",
+      "current": {
+        "id": "12206",
+        "eventId": "4221",
+        "title": "CAMPIONATI ITALIANI GIOVANI WINTER TRIATHLON YOUTH B",
+        "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+        "date": "2027-01-17",
+        "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+        "region": "Valle d’Aosta",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "YB"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": null,
+        "deadlineOriginal": null,
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801159201&sig=bc6030d65d2d1a46107df8b08e5d6ea2e391e44137b226aa94ba2cb9a110a47d"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12206",
+        "eventId": "4221",
+        "title": "CAMPIONATI ITALIANI GIOVANI WINTER TRIATHLON YOUTH B",
+        "eventTitle": "CAMPIONATO ITALIANO GIOVANI WINTER TRIATHLON  - GRANPARADISO SUZUKI WINTER TRIATHLON",
+        "date": "2027-01-17",
+        "place": "Cogne - Aosta - STADIO DEL FONDO DI COGNE",
+        "region": "Valle d’Aosta",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "YB"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": null,
+        "deadlineOriginal": null,
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801072802&sig=a71b2dc7b6f83ac9e887d5fbefd73320739e7edba27d0b7b2e22897c5e5bf347"
+      },
+      "recordedAt": "2026-12-29T23:29:29.064Z"
+    },
+    {
+      "id": "12113",
+      "title": "WINTER TRIATHLON GIOVANILE",
+      "date": "2027-02-14",
+      "current": {
+        "id": "12113",
+        "eventId": "4199",
+        "title": "WINTER TRIATHLON GIOVANILE",
+        "eventTitle": "6° WINTER TRIATHLON PREDAZZO - CAMPIONATI ITALIANI A SQUADRE",
+        "date": "2027-02-14",
+        "place": "Predazzo - Trento - pista da fondo",
+        "region": "Trentino-Alto Adige",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-02-10",
+        "deadlineOriginal": "10/02/2027 23:30",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": true,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008651EB.pdf&exp=1801159201&sig=6a651104e51015e2ed64fb0a6312457b012c0c7bf5ca6ee14cbe2ce6e068422b"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12113",
+        "eventId": "4199",
+        "title": "WINTER TRIATHLON GIOVANILE",
+        "eventTitle": "6° WINTER TRIATHLON PREDAZZO - CAMPIONATI ITALIANI A SQUADRE",
+        "date": "2027-02-14",
+        "place": "Predazzo - Trento - pista da fondo",
+        "region": "Trentino-Alto Adige",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-02-10",
+        "deadlineOriginal": "10/02/2027 23:30",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": true,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008651EB.pdf&exp=1801072802&sig=5664d3c3c2f4de74ee4fa6f7eda3667146e52b210a7d327b0d88491c63c8934a"
+      },
+      "recordedAt": "2026-12-29T23:29:29.064Z"
+    },
+    {
+      "id": "12175",
+      "title": "2° Winter Triathlon Monte Bondone Youth A",
+      "date": "2027-02-21",
+      "current": {
+        "id": "12175",
+        "eventId": "4237",
+        "title": "2° Winter Triathlon Monte Bondone Youth A",
+        "eventTitle": "2° Winter Triathlon Monte Bondone- CAMPIONATI ITALIANI WINTER TRIATHLON ASSOLUTO INDIVIDUALE E DI CATEGORIA",
+        "date": "2027-02-21",
+        "place": "Trento - Monte Bondone Località alle Viote",
+        "region": "Trentino-Alto Adige",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "YA"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-02-15",
+        "deadlineOriginal": "15/02/2027 23:59",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008801EB.pdf&exp=1801159201&sig=1ac5c259a4659ca553bf3d69b469955013530c3e2a1b0068f923ecc802fe8783"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12175",
+        "eventId": "4237",
+        "title": "2° Winter Triathlon Monte Bondone Youth A",
+        "eventTitle": "2° Winter Triathlon Monte Bondone- CAMPIONATI ITALIANI WINTER TRIATHLON ASSOLUTO INDIVIDUALE E DI CATEGORIA",
+        "date": "2027-02-21",
+        "place": "Trento - Monte Bondone Località alle Viote",
+        "region": "Trentino-Alto Adige",
+        "discipline": [
+          "Triathlon",
+          "Winter Triathlon"
+        ],
+        "categories": [
+          "YA"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-02-15",
+        "deadlineOriginal": "15/02/2027 23:59",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008801EB.pdf&exp=1801072802&sig=f554ef6567012a956d5f8498da40ba97530efaf2bf3197bde149172164804cc7"
+      },
+      "recordedAt": "2026-12-29T23:29:29.064Z"
+    },
+    {
+      "id": "12211",
+      "title": "2° Winter Triathlon Monte Bondone KIDS",
+      "date": "2027-02-21",
+      "current": {
+        "id": "12211",
+        "eventId": "4237",
+        "title": "2° Winter Triathlon Monte Bondone KIDS",
+        "eventTitle": "2° Winter Triathlon Monte Bondone- CAMPIONATI ITALIANI WINTER TRIATHLON ASSOLUTO INDIVIDUALE E DI CATEGORIA",
+        "date": "2027-02-21",
+        "place": "Trento - Monte Bondone Località alle Viote",
+        "region": "Trentino-Alto Adige",
+        "discipline": [
+          "Triathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-02-15",
+        "deadlineOriginal": "15/02/2027 00:00",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008801EB.pdf&exp=1801159201&sig=1ac5c259a4659ca553bf3d69b469955013530c3e2a1b0068f923ecc802fe8783"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12211",
+        "eventId": "4237",
+        "title": "2° Winter Triathlon Monte Bondone KIDS",
+        "eventTitle": "2° Winter Triathlon Monte Bondone- CAMPIONATI ITALIANI WINTER TRIATHLON ASSOLUTO INDIVIDUALE E DI CATEGORIA",
+        "date": "2027-02-21",
+        "place": "Trento - Monte Bondone Località alle Viote",
+        "region": "Trentino-Alto Adige",
+        "discipline": [
+          "Triathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-02-15",
+        "deadlineOriginal": "15/02/2027 00:00",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008801EB.pdf&exp=1801072802&sig=f554ef6567012a956d5f8498da40ba97530efaf2bf3197bde149172164804cc7"
+      },
+      "recordedAt": "2026-12-29T23:29:29.064Z"
+    },
+    {
+      "id": "12033",
+      "title": "CAMPIONATO ITALIANO DUATHLON - MIXED RELAY",
+      "date": "2027-04-18",
+      "current": {
+        "id": "12033",
+        "eventId": "4172",
+        "title": "CAMPIONATO ITALIANO DUATHLON - MIXED RELAY",
+        "eventTitle": "CAMPIONATO ITALIANO DUATHLON SPRINT ASSOLUTO / AGE GROUP / PARADUATHLON / COPPA CRONO",
+        "date": "2027-04-18",
+        "place": "Imola - Bologna - AUTODROMO INTERNAZIONALE ENZO E DINO FERRARI",
+        "region": "Emilia-Romagna",
+        "discipline": [
+          "Duathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Mixed relay"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-04-07",
+        "deadlineOriginal": "07/04/2027 23:59",
+        "sourceFlags": {
+          "giovanile": false,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008550EB.pdf&exp=1801159201&sig=d9c373fb8500df0c6da8b694113d0f983180600cd332b213e23319dc06a7e9e2"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12033",
+        "eventId": "4172",
+        "title": "CAMPIONATO ITALIANO DUATHLON - MIXED RELAY",
+        "eventTitle": "CAMPIONATO ITALIANO DUATHLON SPRINT ASSOLUTO / AGE GROUP / PARADUATHLON / COPPA CRONO",
+        "date": "2027-04-18",
+        "place": "Imola - Bologna - AUTODROMO INTERNAZIONALE ENZO E DINO FERRARI",
+        "region": "Emilia-Romagna",
+        "discipline": [
+          "Duathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Mixed relay"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-04-07",
+        "deadlineOriginal": "07/04/2027 23:59",
+        "sourceFlags": {
+          "giovanile": false,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008550EB.pdf&exp=1801072802&sig=e5e60b65e00652ea2e766a7e308fcfac9e321208d34cc7470269b8a2c9178947"
+      },
+      "recordedAt": "2026-12-29T23:29:29.064Z"
+    },
+    {
+      "id": "12132",
+      "title": "DUATHLON KIDS CHALLENGE CESENATICO",
+      "date": "2027-05-15",
+      "current": {
+        "id": "12132",
+        "eventId": "4210",
+        "title": "DUATHLON KIDS CHALLENGE CESENATICO",
+        "eventTitle": "CHALLENGE CESENATICO 100",
+        "date": "2027-05-15",
+        "place": "Cesenatico - Forlì - CESENATICO c/o Colonia AGIP Viale Carducci 181",
+        "region": "Emilia-Romagna",
+        "discipline": [
+          "Duathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-05-04",
+        "deadlineOriginal": "04/05/2027 23:59",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008696EB.pdf&exp=1801159201&sig=a7bdcfcc505ddb4b8341f1626b4de1f17cf29b1f1fd4a6b19a6a5aef69752cfc"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12132",
+        "eventId": "4210",
+        "title": "DUATHLON KIDS CHALLENGE CESENATICO",
+        "eventTitle": "CHALLENGE CESENATICO 100",
+        "date": "2027-05-15",
+        "place": "Cesenatico - Forlì - CESENATICO c/o Colonia AGIP Viale Carducci 181",
+        "region": "Emilia-Romagna",
+        "discipline": [
+          "Duathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-05-04",
+        "deadlineOriginal": "04/05/2027 23:59",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008696EB.pdf&exp=1801072802&sig=5485ee4398240f1873c9dc1b329c6206e432fa7d315787a411760cf68fe3e608"
+      },
+      "recordedAt": "2026-12-29T23:29:29.064Z"
+    },
+    {
+      "id": "12133",
+      "title": "DUATHLON JUNIOR CHALLENGE CESENATICO",
+      "date": "2027-05-15",
+      "current": {
+        "id": "12133",
+        "eventId": "4210",
+        "title": "DUATHLON JUNIOR CHALLENGE CESENATICO",
+        "eventTitle": "CHALLENGE CESENATICO 100",
+        "date": "2027-05-15",
+        "place": "Cesenatico - Forlì - CESENATICO c/o Colonia AGIP Viale Carducci 181",
+        "region": "Emilia-Romagna",
+        "discipline": [
+          "Duathlon"
+        ],
+        "categories": [
+          "JU"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-05-10",
+        "deadlineOriginal": "10/05/2027 23:59",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008696EB.pdf&exp=1801159201&sig=a7bdcfcc505ddb4b8341f1626b4de1f17cf29b1f1fd4a6b19a6a5aef69752cfc"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12133",
+        "eventId": "4210",
+        "title": "DUATHLON JUNIOR CHALLENGE CESENATICO",
+        "eventTitle": "CHALLENGE CESENATICO 100",
+        "date": "2027-05-15",
+        "place": "Cesenatico - Forlì - CESENATICO c/o Colonia AGIP Viale Carducci 181",
+        "region": "Emilia-Romagna",
+        "discipline": [
+          "Duathlon"
+        ],
+        "categories": [
+          "JU"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-05-10",
+        "deadlineOriginal": "10/05/2027 23:59",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008696EB.pdf&exp=1801072802&sig=5485ee4398240f1873c9dc1b329c6206e432fa7d315787a411760cf68fe3e608"
+      },
+      "recordedAt": "2026-12-29T23:29:29.064Z"
+    },
+    {
+      "id": "12086",
+      "title": "AQUATHLON DEL CASTELLO",
+      "date": "2027-05-30",
+      "current": {
+        "id": "12086",
+        "eventId": "4187",
+        "title": "AQUATHLON DEL CASTELLO",
+        "eventTitle": "AQUATHLON DEL CASTELLO",
+        "date": "2027-05-30",
+        "place": "Santa Marinella - Roma - Santa Severa   - Pyrgi Sporting Club",
+        "region": "Lazio",
+        "discipline": [
+          "Aquathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-05-26",
+        "deadlineOriginal": "26/05/2027 23:00",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008605EB.pdf&exp=1801159201&sig=fed8af929c682471c0948bc9cda3ebfd75cefacb5cf5187e6dfe1767e3ce3ed7"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12086",
+        "eventId": "4187",
+        "title": "AQUATHLON DEL CASTELLO",
+        "eventTitle": "AQUATHLON DEL CASTELLO",
+        "date": "2027-05-30",
+        "place": "Santa Marinella - Roma - Santa Severa   - Pyrgi Sporting Club",
+        "region": "Lazio",
+        "discipline": [
+          "Aquathlon"
+        ],
+        "categories": [
+          "Da verificare"
+        ],
+        "types": [
+          "Da verificare"
+        ],
+        "formula": [
+          "Da verificare"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-05-26",
+        "deadlineOriginal": "26/05/2027 23:00",
+        "sourceFlags": {
+          "giovanile": true,
+          "regionale_prom": false,
+          "campionato": false,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008605EB.pdf&exp=1801072802&sig=d6c99814ad714c425a4a12550c6d84014b43c1a2abeb1f49e44e78908ecb358b"
+      },
+      "recordedAt": "2026-12-29T23:29:29.064Z"
+    },
+    {
+      "id": "12083",
+      "title": "CAMPIONATI ITALIANI INDIVIDUALI DI TRIATHLON OLIMPICO ASSOLUTI ELITE e UNDER 23",
+      "date": "2027-06-12",
+      "current": {
+        "id": "12083",
+        "eventId": "4188",
+        "title": "CAMPIONATI ITALIANI INDIVIDUALI DI TRIATHLON OLIMPICO ASSOLUTI ELITE e UNDER 23",
+        "eventTitle": "CAMPIONATI ITALIANI INDIVIDUALI ASSOLUTI TRIATHLON OLIMPICO ELITE, UNDER 23 ED AGE GROUP NO DRAFT",
+        "date": "2027-06-12",
+        "place": "Alba Adriatica - Teramo - Alba Adriatica - Viale Marconi",
+        "region": "Abruzzo",
+        "discipline": [
+          "Triathlon"
+        ],
+        "categories": [
+          "U23"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Individuale"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-06-02",
+        "deadlineOriginal": "02/06/2027 23:59",
+        "sourceFlags": {
+          "giovanile": false,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008609EB.pdf&exp=1801159201&sig=f9dbba1a6924e965d2c500e68e918de9c21784d96d77d9ae374f366e77474d64"
+      },
+      "kind": "Modifica",
+      "fields": [
+        "technicalGuide"
+      ],
+      "previous": {
+        "id": "12083",
+        "eventId": "4188",
+        "title": "CAMPIONATI ITALIANI INDIVIDUALI DI TRIATHLON OLIMPICO ASSOLUTI ELITE e UNDER 23",
+        "eventTitle": "CAMPIONATI ITALIANI INDIVIDUALI ASSOLUTI TRIATHLON OLIMPICO ELITE, UNDER 23 ED AGE GROUP NO DRAFT",
+        "date": "2027-06-12",
+        "place": "Alba Adriatica - Teramo - Alba Adriatica - Viale Marconi",
+        "region": "Abruzzo",
+        "discipline": [
+          "Triathlon"
+        ],
+        "categories": [
+          "U23"
+        ],
+        "types": [
+          "Campionato Italiano"
+        ],
+        "formula": [
+          "Individuale"
+        ],
+        "status": "Confermata",
+        "deadline": "2027-06-02",
+        "deadlineOriginal": "02/06/2027 23:59",
+        "sourceFlags": {
+          "giovanile": false,
+          "regionale_prom": false,
+          "campionato": true,
+          "regionale": false
+        },
+        "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008609EB.pdf&exp=1801072802&sig=d8cbfe316dc1e1bd0b384859799a7738cc73384a03ab6b7ca019b570681713a4"
+      },
+      "recordedAt": "2026-12-29T23:29:29.064Z"
     }
   ],
-  "updatedAt": "2026-12-29T11:38:44.655Z",
+  "updatedAt": "2026-12-29T23:29:29.064Z",
   "partial": true,
   "source": "https://cms.myfitri.it/api/eventi",
   "events": [
@@ -18621,7 +20362,7 @@
         "Da verificare"
       ],
       "status": "Confermata",
-      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801072802&sig=a71b2dc7b6f83ac9e887d5fbefd73320739e7edba27d0b7b2e22897c5e5bf347",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801159201&sig=bc6030d65d2d1a46107df8b08e5d6ea2e391e44137b226aa94ba2cb9a110a47d",
       "information": "",
       "circuit": "NESSUNO",
       "sourceFlags": {
@@ -18659,7 +20400,7 @@
         "Da verificare"
       ],
       "status": "Confermata",
-      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801072802&sig=a71b2dc7b6f83ac9e887d5fbefd73320739e7edba27d0b7b2e22897c5e5bf347",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801159201&sig=bc6030d65d2d1a46107df8b08e5d6ea2e391e44137b226aa94ba2cb9a110a47d",
       "information": "",
       "circuit": "NESSUNO",
       "sourceFlags": {
@@ -18697,7 +20438,7 @@
         "Da verificare"
       ],
       "status": "Confermata",
-      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801072802&sig=a71b2dc7b6f83ac9e887d5fbefd73320739e7edba27d0b7b2e22897c5e5bf347",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801159201&sig=bc6030d65d2d1a46107df8b08e5d6ea2e391e44137b226aa94ba2cb9a110a47d",
       "information": "",
       "circuit": "NESSUNO",
       "sourceFlags": {
@@ -18735,7 +20476,7 @@
         "Da verificare"
       ],
       "status": "Confermata",
-      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801072802&sig=a71b2dc7b6f83ac9e887d5fbefd73320739e7edba27d0b7b2e22897c5e5bf347",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008741EB.pdf&exp=1801159201&sig=bc6030d65d2d1a46107df8b08e5d6ea2e391e44137b226aa94ba2cb9a110a47d",
       "information": "",
       "circuit": "NESSUNO",
       "sourceFlags": {
@@ -18773,7 +20514,7 @@
         "Da verificare"
       ],
       "status": "Confermata",
-      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008651EB.pdf&exp=1801072802&sig=5664d3c3c2f4de74ee4fa6f7eda3667146e52b210a7d327b0d88491c63c8934a",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008651EB.pdf&exp=1801159201&sig=6a651104e51015e2ed64fb0a6312457b012c0c7bf5ca6ee14cbe2ce6e068422b",
       "information": "",
       "circuit": "NESSUNO",
       "sourceFlags": {
@@ -18811,7 +20552,7 @@
         "Da verificare"
       ],
       "status": "Confermata",
-      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008801EB.pdf&exp=1801072802&sig=f554ef6567012a956d5f8498da40ba97530efaf2bf3197bde149172164804cc7",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008801EB.pdf&exp=1801159201&sig=1ac5c259a4659ca553bf3d69b469955013530c3e2a1b0068f923ecc802fe8783",
       "information": "",
       "circuit": "NESSUNO",
       "sourceFlags": {
@@ -18848,7 +20589,7 @@
         "Da verificare"
       ],
       "status": "Confermata",
-      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008801EB.pdf&exp=1801072802&sig=f554ef6567012a956d5f8498da40ba97530efaf2bf3197bde149172164804cc7",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008801EB.pdf&exp=1801159201&sig=1ac5c259a4659ca553bf3d69b469955013530c3e2a1b0068f923ecc802fe8783",
       "information": "",
       "circuit": "NESSUNO",
       "sourceFlags": {
@@ -19113,7 +20854,7 @@
         "Mixed relay"
       ],
       "status": "Confermata",
-      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008550EB.pdf&exp=1801072802&sig=e5e60b65e00652ea2e766a7e308fcfac9e321208d34cc7470269b8a2c9178947",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008550EB.pdf&exp=1801159201&sig=d9c373fb8500df0c6da8b694113d0f983180600cd332b213e23319dc06a7e9e2",
       "information": "",
       "circuit": "NESSUNO",
       "sourceFlags": {
@@ -19150,7 +20891,7 @@
         "Da verificare"
       ],
       "status": "Confermata",
-      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008696EB.pdf&exp=1801072802&sig=5485ee4398240f1873c9dc1b329c6206e432fa7d315787a411760cf68fe3e608",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008696EB.pdf&exp=1801159201&sig=a7bdcfcc505ddb4b8341f1626b4de1f17cf29b1f1fd4a6b19a6a5aef69752cfc",
       "information": "",
       "circuit": "NESSUNO",
       "sourceFlags": {
@@ -19187,7 +20928,7 @@
         "Da verificare"
       ],
       "status": "Confermata",
-      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008696EB.pdf&exp=1801072802&sig=5485ee4398240f1873c9dc1b329c6206e432fa7d315787a411760cf68fe3e608",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008696EB.pdf&exp=1801159201&sig=a7bdcfcc505ddb4b8341f1626b4de1f17cf29b1f1fd4a6b19a6a5aef69752cfc",
       "information": "",
       "circuit": "NESSUNO",
       "sourceFlags": {
@@ -19261,7 +21002,7 @@
         "Da verificare"
       ],
       "status": "Confermata",
-      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008605EB.pdf&exp=1801072802&sig=d6c99814ad714c425a4a12550c6d84014b43c1a2abeb1f49e44e78908ecb358b",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008605EB.pdf&exp=1801159201&sig=fed8af929c682471c0948bc9cda3ebfd75cefacb5cf5187e6dfe1767e3ce3ed7",
       "information": "",
       "circuit": "AQUATHLON",
       "sourceFlags": {
@@ -19298,7 +21039,7 @@
         "Individuale"
       ],
       "status": "Confermata",
-      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008609EB.pdf&exp=1801072802&sig=d8cbfe316dc1e1bd0b384859799a7738cc73384a03ab6b7ca019b570681713a4",
+      "technicalGuide": "https://tesseramento.fitri.it/export_tess/download.php?file=00008609EB.pdf&exp=1801159201&sig=f9dbba1a6924e965d2c500e68e918de9c21784d96d77d9ae374f366e77474d64",
       "information": "",
       "circuit": "NESSUNO",
       "sourceFlags": {
